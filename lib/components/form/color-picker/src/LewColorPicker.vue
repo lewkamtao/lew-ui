@@ -213,12 +213,14 @@ function convertToHex(color: string): string {
     }
   }
 
-  .lew-color-picker:hover {
+  .lew-color-picker:hover:not(.lew-color-picker-focus) {
     background-color: var(--lew-form-bgcolor-hover);
+    border-color: var(--lew-form-border-color-hover);
   }
 
-  .lew-color-picker:active {
+  .lew-color-picker:active:not(.lew-color-picker-focus) {
     background-color: var(--lew-form-bgcolor-active);
+    border-color: var(--lew-form-border-color-active);
   }
 
   .lew-color-picker-focus {
@@ -227,7 +229,8 @@ function convertToHex(color: string): string {
   }
 
   .lew-color-picker-focus:hover {
-    background-color: var(--lew-form-bgcolor-focus-hover);
+    background-color: var(--lew-form-bgcolor-focus);
+    border-color: var(--lew-form-border-color-focus);
   }
 
   .lew-color-picker-disabled {

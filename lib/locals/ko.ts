@@ -100,7 +100,9 @@ export default {
   upload: {
     dropActive: '파일을 놓으면 업로드가 시작됩니다',
     click: '클릭하여 업로드',
-    paste: '붙여넣기',
+    pasteLead: ', ',
+    pasteTail: '로 붙여넣기, ',
+    pasteHint: '{shortcut}로 붙여넣기',
     drag: '또는 여기에 파일을 끌어다 놓으세요',
     accept: '{accept} 파일 업로드 가능',
     limit: '최대 {limit}개의 파일을 업로드할 수 있습니다',
@@ -128,5 +130,11 @@ export default {
   },
   empty: {
     title: '데이터 없음',
+  },
+  message: {
+    close: '닫기',
+    requestSuccess: '요청이 성공했습니다',
+    requestFail: '불러오지 못했습니다. 다시 시도해 주세요',
+    repeated: '{count}회 반복',
   },
 }

@@ -13,5 +13,20 @@ export default {
       description: '设置表单值',
       type: '() => {}',
     },
+    {
+      name: 'validate',
+      description: '校验表单',
+      type: '() => Promise<boolean>',
+    },
+    {
+      name: 'resetError',
+      description: '清空校验错误',
+      type: '() => void',
+    },
+    {
+      name: 'toggleGroup',
+      description: '切换分组折叠状态',
+      type: '(key: string, collapsed?: boolean) => void',
+    },
   ],
 }

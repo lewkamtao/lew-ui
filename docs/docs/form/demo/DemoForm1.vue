@@ -40,8 +40,6 @@ const options = ref([
     as: 'tabs',
     field: 'accountType',
     props: {
-      itemWidth: 'auto',
-      width: '100%',
       options: [
         {
           label: 'Personal',

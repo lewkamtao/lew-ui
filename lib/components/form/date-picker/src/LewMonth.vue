@@ -210,7 +210,7 @@ defineExpose({ init })
           line-height: 32px;
           border-radius: 6px;
           transition: all 0.1s ease;
-          border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
+          border: var(--lew-form-border-width) transparent solid;
         }
 
         .lew-month-value:active {

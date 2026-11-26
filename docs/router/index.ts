@@ -29,6 +29,11 @@ const routes: Array<RouteRecordRaw> = [
         component: LewComponents,
         children: docs,
       },
+      {
+        path: '/FormDesigner',
+        name: 'R-LewFormDesigner',
+        component: () => import('../views/form-designer/index.vue'),
+      },
     ],
   },
   // 独立 demo 页面路由（动态路由，不使用 Main 布局，纯 demo 页面）

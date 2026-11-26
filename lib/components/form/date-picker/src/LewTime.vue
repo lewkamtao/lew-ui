@@ -510,7 +510,7 @@ defineExpose({ init, initCurrentTime, getValue })
       right: 6px;
       height: v-bind('`${ITEM_HEIGHT}px`');
       transform: translateY(-50%);
-      background: var(--lew-form-bgcolor-hover);
+      background: var(--lew-form-fill-bgcolor-hover);
       border-radius: var(--lew-border-radius-small);
       z-index: 1;
       pointer-events: none;

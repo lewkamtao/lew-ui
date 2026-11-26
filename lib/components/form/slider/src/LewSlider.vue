@@ -540,14 +540,14 @@ const optionLabelStyles = computed(() => {
     width: 100%;
     height: var(--lew-slider-track-line-height);
     border-radius: var(--lew-slider-track-line-height);
-    background: var(--lew-form-bgcolor);
+    background: var(--lew-form-fill-bgcolor);
     transition: background-color var(--lew-form-transition-ease);
 
     .lew-slider-track-line-range {
       position: absolute;
       height: 100%;
       top: 0;
-      background-color: var(--lew-form-bgcolor-hover);
+      background-color: var(--lew-form-fill-bgcolor-hover);
       border-radius: inherit;
     }
     .lew-slider-track-line-selected {
@@ -634,7 +634,7 @@ const optionLabelStyles = computed(() => {
   content: '';
   width: calc(var(--lew-slider-track-dot-size) / 2);
   height: var(--lew-slider-track-line-height);
-  background-color: var(--lew-form-bgcolor);
+  background-color: var(--lew-form-fill-bgcolor);
 }
 
 .lew-slider-disabled {

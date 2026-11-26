@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import type { LewFormOption } from 'lew-ui/types'
+import type { LewFormGroup, LewFormOption } from 'lew-ui/types'
 import { useDebounceFn } from '@vueuse/core'
 import { Parser } from 'expr-eval-fork'
+import CommonIcon from 'lew-ui/_components/CommonIcon.vue'
+import { LewCollapseTransition } from 'lew-ui/components/data/collapse'
 import {
   any2px,
   formatFormByMap,
@@ -25,7 +27,18 @@ const autoLabelWidth = ref(0)
 const formItemRefMap = ref<Record<string, any>>({})
 const parser = new Parser()
 
-const componentOptions = computed(() => props.options)
+const componentOptions = computed<LewFormOption[]>(() => props.options || [])
+const formGroups = computed<LewFormGroup[]>(() => props.groups || [])
+const hasGroups = computed(() => formGroups.value.length > 0)
+
+const allOptions = computed<LewFormOption[]>(() => {
+  if (!hasGroups.value)
+    return componentOptions.value
+  return [
+    ...componentOptions.value,
+    ...formGroups.value.flatMap(group => group.options || []),
+  ]
+})
 
 const normalizePropCache = new Map<
   string | boolean | ((formData: Record<string, any>) => boolean),
@@ -80,7 +93,7 @@ function createFormSchema(options: LewFormOption[]) {
 }
 
 const formSchema = computed(() => {
-  const options = componentOptions.value
+  const options = allOptions.value
   const keyParts: string[] = []
 
   for (const item of options) {
@@ -108,7 +121,7 @@ function getForm() {
   const formData = formatFormByMap(toRaw(formMap.value))
   const result: Record<string, any> = { ...formData }
 
-  for (const item of componentOptions.value) {
+  for (const item of allOptions.value) {
     if (item.outputFormat && item.field && result[item.field] !== undefined) {
       const _value = item.outputFormat({ item, value: result[item.field] })
       if (typeof _value === 'object' && _value !== null && !Array.isArray(_value)) {
@@ -124,7 +137,7 @@ function getForm() {
 }
 
 function setForm(value: any = {}) {
-  for (const item of componentOptions.value) {
+  for (const item of allOptions.value) {
     if (!item.field)
       continue
     let v = retrieveNestedFieldValue(value, item.field)
@@ -150,6 +163,71 @@ function resetFieldError(field: string, ignore = false) {
   ref.setError('')
 }
 
+function getGroupKey(group: LewFormGroup, index: number) {
+  return group.key || `__lew_form_group_${index}`
+}
+
+const collapsedMap = ref<Record<string, boolean>>({})
+
+watch(
+  formGroups,
+  (groups) => {
+    const next: Record<string, boolean> = {}
+    groups.forEach((group, index) => {
+      const key = getGroupKey(group, index)
+      next[key] = collapsedMap.value[key] ?? Boolean(group.collapsible && group.collapsed)
+    })
+    collapsedMap.value = next
+  },
+  { immediate: true },
+)
+
+function isGroupCollapsed(group: LewFormGroup, index: number) {
+  return Boolean(group.collapsible) && Boolean(collapsedMap.value[getGroupKey(group, index)])
+}
+
+function isGroupVisible(group: LewFormGroup) {
+  return group.visible === undefined || normalizeProp(group.visible)(formMap.value)
+}
+
+function toggleGroup(key: string, collapsed?: boolean) {
+  if (!(key in collapsedMap.value))
+    return
+  collapsedMap.value[key] = collapsed ?? !collapsedMap.value[key]
+}
+
+function handleGroupToggle(group: LewFormGroup, index: number) {
+  if (group.collapsible) {
+    toggleGroup(getGroupKey(group, index))
+  }
+}
+
+const fieldMetaMap = computed(() => {
+  const map = new Map<string, { item: LewFormOption, group?: LewFormGroup, groupKey?: string }>()
+  for (const item of componentOptions.value) {
+    if (item.field)
+      map.set(item.field, { item })
+  }
+  formGroups.value.forEach((group, index) => {
+    const groupKey = getGroupKey(group, index)
+    for (const item of group.options || []) {
+      if (item.field)
+        map.set(item.field, { item, group, groupKey })
+    }
+  })
+  return map
+})
+
+// 隐藏的表单项（或其所在分组隐藏）不参与校验结果，避免出现用户看不到的错误
+function isFieldVisible(field: string) {
+  const meta = fieldMetaMap.value.get(field)
+  if (!meta)
+    return true
+  if (meta.group && !isGroupVisible(meta.group))
+    return false
+  return meta.item.visible === undefined || normalizeProp(meta.item.visible)(formMap.value)
+}
+
 function validate() {
   return new Promise<boolean>((resolve) => {
     const refMap = formItemRefMap.value
@@ -162,11 +240,24 @@ function validate() {
       .validate(formMap.value, { abortEarly: false })
       .then(() => resolve(true))
       .catch((error: any) => {
-        for (const item of error?.inner || []) {
-          const path = item.path.replace(/^\["?|"?\]$/g, '')
-          refMap[path]?.setError(item.message)
+        const inner: any[] = Array.isArray(error?.inner) ? error.inner : []
+        if (!inner.length) {
+          resolve(false)
+          return
         }
-        resolve(false)
+
+        let valid = true
+        for (const item of inner) {
+          const path = String(item.path || '').replace(/^\["?|"?\]$/g, '')
+          if (!isFieldVisible(path))
+            continue
+          valid = false
+          refMap[path]?.setError(item.message)
+          const groupKey = fieldMetaMap.value.get(path)?.groupKey
+          if (groupKey)
+            toggleGroup(groupKey, false)
+        }
+        resolve(valid)
       })
   })
 }
@@ -183,7 +274,7 @@ provide('formSchema', formSchema)
 provide('formData', formMap)
 
 watch(
-  () => props.size,
+  [() => props.size, allOptions],
   () => {
     if (props.labelWidth === 'auto') {
       nextTick(() => {
@@ -200,12 +291,34 @@ const GAP_MAP: Record<string, string> = {
   large: '28px',
 }
 
-const getFormStyle = computed(() => ({
-  width: any2px(props.width),
-  minWidth: '320px',
-  gap: GAP_MAP[props.size] || '26px',
-  gridTemplateColumns: gridTemplateColumns.value,
-}))
+const GROUP_GAP_MAP: Record<string, string> = {
+  small: '32px',
+  medium: '36px',
+  large: '40px',
+}
+
+const getFormStyle = computed(() => {
+  if (hasGroups.value) {
+    return {
+      width: any2px(props.width),
+      minWidth: '320px',
+      gap: GROUP_GAP_MAP[props.size] || '36px',
+    }
+  }
+  return {
+    width: any2px(props.width),
+    minWidth: '320px',
+    gap: GAP_MAP[props.size] || '26px',
+    gridTemplateColumns: gridTemplateColumns.value,
+  }
+})
+
+function getGridStyle(columns?: number) {
+  return {
+    gap: GAP_MAP[props.size] || '26px',
+    gridTemplateColumns: `repeat(${columns || props.columns}, minmax(0, 1fr))`,
+  }
+}
 
 const getLabelWidth = computed(() => {
   if (props.labelWidth === 'auto') {
@@ -231,7 +344,7 @@ const defaultReadonlyFn = () => Boolean(props.readonly)
 const defaultVisibleFn = () => true
 
 function getItemProps(item: LewFormOption) {
-  const fieldKey = item.field || `__index_${componentOptions.value.indexOf(item)}`
+  const fieldKey = item.field || `__index_${allOptions.value.indexOf(item)}`
   const currentLabelWidth = getLabelWidth.value
   const cacheKeyFull = `${fieldKey}_${props.direction}_${props.size}_${currentLabelWidth}`
 
@@ -270,32 +383,107 @@ const handleChange = useDebounceFn(() => {
 
 // 合并 watch：当影响 itemProps 缓存的依赖变化时清理缓存
 watch(
-  [() => props.direction, () => props.size, getLabelWidth, componentOptions],
+  [() => props.direction, () => props.size, getLabelWidth, allOptions],
   () => {
     itemPropsCache.clear()
   },
   { deep: false },
 )
 
-defineExpose({ getForm, setForm, resetError, validate })
+defineExpose({ getForm, setForm, resetError, validate, toggleGroup })
 </script>
 
 <template>
-  <div class="lew-form" :style="getFormStyle">
+  <div
+    class="lew-form"
+    :class="{ 'lew-form-grouped': hasGroups }"
+    :style="getFormStyle"
+  >
     <LewGetLabelWidth
       v-if="labelWidth === 'auto'"
       ref="formLabelRef"
       :size="size"
-      :options="componentOptions"
+      :options="allOptions"
     />
-    <LewFormItem
-      v-for="item in componentOptions"
-      :ref="(el: any) => setItemRef(item.field, el)"
-      :key="item.field"
-      v-model="formMap[item.field]"
-      v-bind="getItemProps(item)"
-      @change="handleChange"
-    />
+    <template v-if="hasGroups">
+      <div
+        v-if="componentOptions.length"
+        class="lew-form-grid"
+        :style="getGridStyle()"
+      >
+        <LewFormItem
+          v-for="item in componentOptions"
+          :ref="(el: any) => setItemRef(item.field, el)"
+          :key="item.field"
+          v-model="formMap[item.field]"
+          v-bind="getItemProps(item)"
+          @change="handleChange"
+        />
+      </div>
+      <section
+        v-for="(group, index) in formGroups"
+        v-show="isGroupVisible(group)"
+        :key="getGroupKey(group, index)"
+        class="lew-form-group"
+        :class="[
+          `lew-form-group-size-${size}`,
+          {
+            'lew-form-group-collapsible': group.collapsible,
+            'lew-form-group-collapsed': isGroupCollapsed(group, index),
+            'lew-form-group-headless': !group.title && !group.description && !group.collapsible,
+          },
+        ]"
+      >
+        <div
+          v-if="group.title || group.description || group.collapsible"
+          class="lew-form-group-header"
+          :role="group.collapsible ? 'button' : undefined"
+          :tabindex="group.collapsible ? 0 : undefined"
+          :aria-expanded="group.collapsible ? !isGroupCollapsed(group, index) : undefined"
+          @click="handleGroupToggle(group, index)"
+          @keydown.enter.space.prevent="handleGroupToggle(group, index)"
+        >
+          <div class="lew-form-group-heading">
+            <div v-if="group.title" class="lew-form-group-title">
+              {{ group.title }}
+            </div>
+            <div v-if="group.description" class="lew-form-group-description">
+              {{ group.description }}
+            </div>
+          </div>
+          <CommonIcon
+            v-if="group.collapsible"
+            class="lew-form-group-arrow"
+            type="chevron-down"
+            :size="16"
+          />
+        </div>
+        <LewCollapseTransition>
+          <div v-show="!isGroupCollapsed(group, index)" class="lew-form-group-body">
+            <div class="lew-form-grid" :style="getGridStyle(group.columns)">
+              <LewFormItem
+                v-for="item in group.options"
+                :ref="(el: any) => setItemRef(item.field, el)"
+                :key="item.field"
+                v-model="formMap[item.field]"
+                v-bind="getItemProps(item)"
+                @change="handleChange"
+              />
+            </div>
+          </div>
+        </LewCollapseTransition>
+      </section>
+    </template>
+    <template v-else>
+      <LewFormItem
+        v-for="item in componentOptions"
+        :ref="(el: any) => setItemRef(item.field, el)"
+        :key="item.field"
+        v-model="formMap[item.field]"
+        v-bind="getItemProps(item)"
+        @change="handleChange"
+      />
+    </template>
   </div>
 </template>
 
@@ -304,5 +492,133 @@ defineExpose({ getForm, setForm, resetError, validate })
   width: 100%;
   display: grid;
   flex-shrink: 0;
+}
+
+.lew-form-grouped {
+  display: flex;
+  flex-direction: column;
+}
+
+.lew-form-grid {
+  width: 100%;
+  display: grid;
+}
+
+.lew-form-group {
+  width: 100%;
+
+  .lew-form-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: var(--lew-border);
+    user-select: none;
+  }
+
+  .lew-form-group-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .lew-form-group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--lew-text-color-1);
+    font-weight: 600;
+    line-height: 1.5;
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 3px;
+      height: 0.9em;
+      border-radius: 2px;
+      background-color: var(--lew-color-primary);
+    }
+  }
+
+  .lew-form-group-description {
+    color: var(--lew-text-color-5);
+    line-height: 1.5;
+  }
+
+  .lew-form-group-arrow {
+    flex-shrink: 0;
+    color: var(--lew-text-color-5);
+    transition: transform var(--lew-form-transition-bezier);
+  }
+}
+
+.lew-form-group-collapsible {
+  .lew-form-group-header {
+    cursor: pointer;
+    border-radius: var(--lew-border-radius-mini);
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--lew-color-primary-light);
+    }
+
+    &:hover .lew-form-group-arrow {
+      color: var(--lew-text-color-1);
+    }
+  }
+}
+
+.lew-form-group-collapsed {
+  .lew-form-group-arrow {
+    transform: rotate(-90deg);
+  }
+}
+
+.lew-form-group-size-small {
+  .lew-form-group-title {
+    font-size: 14px;
+  }
+
+  .lew-form-group-description {
+    font-size: 12px;
+  }
+
+  .lew-form-group-body {
+    padding-top: 20px;
+  }
+}
+
+.lew-form-group-size-medium {
+  .lew-form-group-title {
+    font-size: 15px;
+  }
+
+  .lew-form-group-description {
+    font-size: 13px;
+  }
+
+  .lew-form-group-body {
+    padding-top: 24px;
+  }
+}
+
+.lew-form-group-size-large {
+  .lew-form-group-title {
+    font-size: 16px;
+  }
+
+  .lew-form-group-description {
+    font-size: 14px;
+  }
+
+  .lew-form-group-body {
+    padding-top: 28px;
+  }
+}
+
+.lew-form-group.lew-form-group-headless .lew-form-group-body {
+  padding-top: 0;
 }
 </style>

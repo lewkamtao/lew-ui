@@ -388,8 +388,9 @@ defineExpose({ show, hide })
     }
   }
 
-  .lew-date-picker:hover {
+  .lew-date-picker:hover:not(.lew-date-picker-focus) {
     background-color: var(--lew-form-bgcolor-hover);
+    border-color: var(--lew-form-border-color-hover);
   }
 
   .lew-date-picker-focus {
@@ -399,6 +400,7 @@ defineExpose({ show, hide })
 
   .lew-date-picker-focus:hover {
     background-color: var(--lew-form-bgcolor-focus);
+    border-color: var(--lew-form-border-color-focus);
   }
 }
 
@@ -427,12 +429,12 @@ defineExpose({ show, hide })
     line-height: 30px;
     border-radius: var(--lew-border-radius-small);
     text-align: center;
-    background-color: var(--lew-form-bgcolor);
+    background-color: var(--lew-form-fill-bgcolor);
     cursor: pointer;
   }
 
   .lew-date-picker-presets-item:hover {
-    background-color: var(--lew-form-bgcolor-hover);
+    background-color: var(--lew-form-fill-bgcolor-hover);
   }
 
   .lew-date-picker-presets-item-active {

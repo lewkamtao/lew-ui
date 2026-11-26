@@ -99,7 +99,9 @@ export default {
   upload: {
     dropActive: '松开即可开始上传',
     click: '点击上传、',
-    paste: '粘贴、',
+    pasteLead: '按 ',
+    pasteTail: ' 粘贴、',
+    pasteHint: '按 {shortcut} 粘贴',
     drag: '或将文件拖到这里',
     accept: '支持上传 {accept}',
     limit: '最多可上传 {limit} 个文件',
@@ -127,5 +129,11 @@ export default {
   },
   empty: {
     title: '暂无数据',
+  },
+  message: {
+    close: '关闭',
+    requestSuccess: '请求成功',
+    requestFail: '加载失败，请重试',
+    repeated: '重复 {count} 次',
   },
 }

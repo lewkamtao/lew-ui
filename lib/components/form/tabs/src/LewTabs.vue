@@ -168,15 +168,18 @@ onMounted(() => {
 })
 
 const getItemStyle = computed(() => {
-  const width = any2px(props.itemWidth)
-  if (props.itemWidth === 'auto') {
-    return 'flex:1'
-  }
-  return `width:${width}`
+  if (!props.itemWidth || props.itemWidth === 'auto')
+    return undefined
+  return `width:${any2px(props.itemWidth)}`
 })
 
 const getTabsStyle = computed(() => {
   const width = any2px(props.width)
+  if (!width || width === 'auto')
+    return undefined
+  // 没有固定项宽时，100% 只会把轨道背景拉满，标签仍按文字宽度
+  if (width === '100%' && (!props.itemWidth || props.itemWidth === 'auto'))
+    return undefined
   return `width:${width}`
 })
 
@@ -226,7 +229,7 @@ onUnmounted(() => {
 .lew-tabs-wrapper {
   display: inline-flex;
   position: relative;
-  width: auto;
+  width: fit-content;
   max-width: 100%;
   border-radius: var(--lew-border-radius-small);
   box-shadow: var(--lew-form-box-shadow);
@@ -283,10 +286,11 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   position: relative;
-  background: var(--lew-form-bgcolor);
+  background: var(--lew-form-fill-bgcolor);
   border-radius: var(--lew-border-radius-small);
   user-select: none;
-  width: 100%;
+  width: max-content;
+  max-width: 100%;
   height: 100%;
   box-sizing: border-box;
   overflow-x: auto;
@@ -296,7 +300,8 @@ onUnmounted(() => {
     position: relative;
     display: inline-flex;
     align-items: center;
-    width: 100%;
+    width: max-content;
+    max-width: 100%;
     height: 100%;
     gap: 3px;
     overflow-x: auto;
@@ -324,7 +329,7 @@ onUnmounted(() => {
   }
 
   .lew-tabs-item:hover:not(.lew-tabs-item-active) {
-    background-color: var(--lew-tabs-hover-bgcolor, var(--lew-form-bgcolor-hover));
+    background-color: var(--lew-tabs-hover-bgcolor, var(--lew-form-fill-bgcolor-hover));
     color: var(--lew-tabs-hover-text-color, var(--lew-text-color-1));
   }
 
@@ -407,7 +412,7 @@ onUnmounted(() => {
     }
 
     .lew-tabs-item:hover:not(.lew-tabs-item-active) {
-      background: var(--lew-tabs-hover-bgcolor, var(--lew-form-bgcolor-hover));
+      background: var(--lew-tabs-hover-bgcolor, var(--lew-form-fill-bgcolor-hover));
     }
 
     .lew-tabs-item-active {
@@ -443,7 +448,7 @@ onUnmounted(() => {
   bottom: 2px;
   left: 3px;
   height: 2px;
-  background-color: var(--lew-form-bgcolor-hover);
+  background-color: var(--lew-form-fill-bgcolor-hover);
   width: calc(100% - 6px);
 }
 

@@ -391,7 +391,7 @@ defineExpose({
 
   :deep() {
     .lew-tag {
-      background-color: var(--lew-bgcolor-0) !important;
+      background-color: var(--lew-form-fill-bgcolor) !important;
     }
   }
 
@@ -480,12 +480,14 @@ defineExpose({
     box-sizing: border-box;
   }
 
-  &:hover {
+  &:hover:not(.lew-select-focus) {
     background-color: var(--lew-form-bgcolor-hover);
+    border-color: var(--lew-form-border-color-hover);
   }
 
-  &:active {
+  &:active:not(.lew-select-focus) {
     background-color: var(--lew-form-bgcolor-active);
+    border-color: var(--lew-form-border-color-active);
   }
 }
 
@@ -612,6 +614,7 @@ defineExpose({
 
 .lew-select-focus:hover {
   background-color: var(--lew-form-bgcolor-focus);
+  border-color: var(--lew-form-border-color-focus);
 }
 
 .lew-select-readonly {

@@ -86,10 +86,11 @@ export function convertEmits(emits: Record<string, (...args: any[]) => any>) {
  * 将对象转成文件并下载
  * @param {object} data - 要转成文件的对象数据
  * @param {string} filename - 下载的文件名
+ * @param {number} space - JSON 缩进空格数，不传则输出压缩格式
  */
-export function downloadObjectAsFile(data: any, filename: string) {
+export function downloadObjectAsFile(data: any, filename: string, space?: number) {
   // 创建一个Blob对象，Blob表示一个不可变的原始数据的类文件对象，将对象转成JSON字符串
-  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' })
+  const blob = new Blob([JSON.stringify(data, null, space)], { type: 'application/json' })
 
   // 创建一个临时URL对象，用于生成下载链接
   const url = URL.createObjectURL(blob)

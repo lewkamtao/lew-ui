@@ -837,7 +837,7 @@ defineExpose({
 
     .lew-cascader-item:hover {
       color: var(--lew-text-color-0);
-      background-color: var(--lew-form-bgcolor);
+      background-color: var(--lew-form-fill-bgcolor);
 
       // 多选模式下，hover item 时 checkbox 也显示 hover 效果
       .lew-cascader-checkbox:deep(.lew-checkbox-icon-box) {
@@ -864,11 +864,11 @@ defineExpose({
 
     .lew-cascader-slot-item:hover {
       color: var(--lew-text-color-0);
-      background-color: var(--lew-form-bgcolor);
+      background-color: var(--lew-form-fill-bgcolor);
     }
 
     .lew-cascader-item-active {
-      background-color: var(--lew-form-bgcolor);
+      background-color: var(--lew-form-fill-bgcolor);
 
       .lew-cascader-icon {
         opacity: 1;

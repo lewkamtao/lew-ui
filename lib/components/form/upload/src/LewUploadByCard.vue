@@ -199,8 +199,8 @@ const modelValue = defineModel<LewUploadFileItem[]>()
   position: relative;
   .lew-upload-file-item {
     position: relative;
-    border: 1px var(--lew-bgcolor-3) solid;
-    box-shadow: 0px 1px 5px rgba($color: #000000, $alpha: 0.07);
+    border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
+    box-shadow: var(--lew-form-box-shadow);
     box-sizing: border-box;
     border-radius: var(--lew-border-radius-small);
     .lew-upload-progress {
@@ -241,8 +241,8 @@ const modelValue = defineModel<LewUploadFileItem[]>()
       box-sizing: border-box;
       transition: all var(--lew-form-transition-ease);
       cursor: pointer;
-      border: 1px var(--lew-bgcolor-3) solid;
-      box-shadow: 0px 1px 5px rgba($color: #000000, $alpha: 0.07);
+      border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
+      box-shadow: var(--lew-form-box-shadow);
       z-index: 9;
       &:hover {
         transform: scale(1.1);

@@ -11,6 +11,8 @@ import DemoForm5 from './DemoForm5.vue'
 import DemoForm5Code from './DemoForm5.vue?raw'
 import DemoForm6 from './DemoForm6.vue'
 import DemoForm6Code from './DemoForm6.vue?raw'
+import DemoForm7 from './DemoForm7.vue'
+import DemoForm7Code from './DemoForm7.vue?raw'
 
 export const demoGroup = [
   DemoForm1,
@@ -19,6 +21,7 @@ export const demoGroup = [
   DemoForm4,
   DemoForm5,
   DemoForm6,
+  DemoForm7,
 ]
 
 export const codeGroup = [
@@ -28,4 +31,5 @@ export const codeGroup = [
   DemoForm4Code,
   DemoForm5Code,
   DemoForm6Code,
+  DemoForm7Code,
 ]

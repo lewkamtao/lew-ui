@@ -100,7 +100,9 @@ export default {
   upload: {
     dropActive: 'Relâchez pour commencer le téléchargement',
     click: 'Cliquez pour télécharger, ',
-    paste: 'collez, ',
+    pasteLead: 'collez avec ',
+    pasteTail: ', ',
+    pasteHint: 'Collez avec {shortcut}',
     drag: 'ou faites glisser les fichiers ici',
     accept: 'Prend en charge le téléchargement de {accept}',
     limit: 'Vous pouvez télécharger jusqu\'à {limit} fichiers',
@@ -128,5 +130,11 @@ export default {
   },
   empty: {
     title: 'Aucune donnée',
+  },
+  message: {
+    close: 'Fermer',
+    requestSuccess: 'Requête réussie',
+    requestFail: 'Échec du chargement. Veuillez réessayer.',
+    repeated: 'Répété {count} fois',
   },
 }

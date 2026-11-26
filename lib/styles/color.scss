@@ -314,7 +314,7 @@
 
 @mixin export-menu-colors-light($color-name, $color-map) {
   --lew-color-menu-#{$color-name}-item-bg: transparent;
-  --lew-color-menu-#{$color-name}-item-bg-hover: var(--lew-form-bgcolor-hover);
+  --lew-color-menu-#{$color-name}-item-bg-hover: var(--lew-form-fill-bgcolor-hover);
   --lew-color-menu-#{$color-name}-item-text: var(--lew-text-color-1);
   --lew-color-menu-#{$color-name}-item-text-hover: var(--lew-text-color-1);
   --lew-color-menu-#{$color-name}-item-selected-bg: #{get-color-value($color-map, '2')};
@@ -503,27 +503,39 @@
 }
 
 @mixin export-form-colors-light() {
-  --lew-form-bgcolor: #{get-color-value($bgcolor, '4')};
-  --lew-form-bgcolor-hover: #{get-color-value($bgcolor, '6')};
-  --lew-form-bgcolor-active: #{get-color-value($bgcolor, '7')};
-  --lew-form-bgcolor-focus: #{get-color-value($bgcolor, '1')};
-  --lew-form-border-color: transparent;
+  // 输入框、选择器：无填充，靠边框区分状态
+  --lew-form-bgcolor: transparent;
+  --lew-form-bgcolor-hover: transparent;
+  --lew-form-bgcolor-active: transparent;
+  --lew-form-bgcolor-focus: transparent;
+  --lew-form-border-color: var(--lew-border-color);
   --lew-form-border-color-focus: var(--lew-color-primary);
-  --lew-form-border-color-hover: #{get-color-value($bgcolor, '7')};
-  --lew-form-border-color-active: #{get-color-value($bgcolor, '8')};
-  --lew-form-box-shadow: 0px 0px 0px color-mix(in srgb, #{get-color-value($bgcolor, '9')} 20%, transparent);
+  --lew-form-border-color-hover: #{get-color-value($bgcolor, '8')};
+  --lew-form-border-color-active: #{get-color-value($bgcolor, '9')};
+  --lew-form-box-shadow: 0 1px 1px color-mix(in srgb, #{get-color-value($bgcolor, '9')} 14%, transparent);
   --lew-form-placeholder-color: var(--lew-text-color-5);
+
+  // 标签页、滑块轨道等仍使用的实心表面
+  --lew-form-fill-bgcolor: #{get-color-value($bgcolor, '4')};
+  --lew-form-fill-bgcolor-hover: #{get-color-value($bgcolor, '6')};
+  --lew-form-fill-bgcolor-active: #{get-color-value($bgcolor, '7')};
 }
 
 @mixin export-form-colors-dark() {
-  --lew-form-bgcolor: #{get-color-value(dark.$dark-bgcolor, '3')};
-  --lew-form-bgcolor-hover: #{get-color-value(dark.$dark-bgcolor, '5')};
-  --lew-form-bgcolor-active: #{get-color-value(dark.$dark-bgcolor, '4')};
-  --lew-form-bgcolor-focus: #{get-color-value(dark.$dark-bgcolor, '1')};
-  --lew-form-border-color: transparent;
+  --lew-form-bgcolor: transparent;
+  --lew-form-bgcolor-hover: transparent;
+  --lew-form-bgcolor-active: transparent;
+  --lew-form-bgcolor-focus: transparent;
+  --lew-form-border-color: var(--lew-border-color);
   --lew-form-border-color-focus: var(--lew-color-primary);
-  --lew-form-border-color-hover: #{get-color-value(dark.$dark-bgcolor, '6')};
+  --lew-form-border-color-hover: #{get-color-value(dark.$dark-bgcolor, '8')};
+  --lew-form-border-color-active: #{get-color-value(dark.$dark-bgcolor, '8')};
+  --lew-form-box-shadow: 0 1px 1px color-mix(in srgb, black 22%, transparent);
   --lew-form-placeholder-color: var(--lew-text-color-5);
+
+  --lew-form-fill-bgcolor: #{get-color-value(dark.$dark-bgcolor, '3')};
+  --lew-form-fill-bgcolor-hover: #{get-color-value(dark.$dark-bgcolor, '5')};
+  --lew-form-fill-bgcolor-active: #{get-color-value(dark.$dark-bgcolor, '4')};
 }
 
 // ============================================
@@ -548,23 +560,23 @@
 //   - checked 状态：--lew-color-checkbox-primary-checked-icon-bg 等（通过主题颜色变量）
 // ============================================
 @mixin export-checkbox-bg-colors-light() {
-  --lew-checkbox-bgcolor: var(--lew-form-bgcolor);
-  --lew-checkbox-border-color: var(--lew-form-bgcolor-active);
+  --lew-checkbox-bgcolor: transparent;
+  --lew-checkbox-border-color: var(--lew-form-border-color);
   --lew-checkbox-color: var(--lew-color-primary);
   --lew-checkbox-color-light: var(--lew-color-primary-light);
   --lew-checkbox-border-color-hover: var(--lew-color-primary);
-  --lew-checkbox-block-bgcolor: #{get-color-value($bgcolor, '1')};
-  --lew-checkbox-bgcolor-hover: #{get-color-value($bgcolor, '0')};
+  --lew-checkbox-block-bgcolor: transparent;
+  --lew-checkbox-bgcolor-hover: transparent;
 }
 
 @mixin export-checkbox-bg-colors-dark() {
-  --lew-checkbox-bgcolor: var(--lew-form-bgcolor);
-  --lew-checkbox-border-color: #{get-color-value(dark.$dark-bgcolor, '6')};
+  --lew-checkbox-bgcolor: transparent;
+  --lew-checkbox-border-color: var(--lew-form-border-color);
   --lew-checkbox-color: var(--lew-color-primary);
   --lew-checkbox-color-light: var(--lew-color-primary-light);
   --lew-checkbox-border-color-hover: var(--lew-color-primary);
-  --lew-checkbox-block-bgcolor: #{get-color-value(dark.$dark-bgcolor, '3')};
-  --lew-checkbox-bgcolor-hover: #{get-color-value(dark.$dark-bgcolor, '2')};
+  --lew-checkbox-block-bgcolor: transparent;
+  --lew-checkbox-bgcolor-hover: transparent;
 }
 
 // ============================================
@@ -575,23 +587,23 @@
 //   - checked 状态：--lew-color-radio-primary-checked-icon-bg 等（通过主题颜色变量）
 // ============================================
 @mixin export-radio-bg-colors-light() {
-  --lew-radio-bgcolor: var(--lew-form-bgcolor);
-  --lew-radio-border-color: var(--lew-form-bgcolor-active);
+  --lew-radio-bgcolor: transparent;
+  --lew-radio-border-color: var(--lew-form-border-color);
   --lew-radio-border-color-hover: var(--lew-color-primary);
   --lew-radio-color: var(--lew-color-primary);
   --lew-radio-color-light: var(--lew-color-primary-light);
-  --lew-radio-block-bgcolor: #{get-color-value($bgcolor, '1')};
-  --lew-radio-bgcolor-hover: #{get-color-value($bgcolor, '0')};
+  --lew-radio-block-bgcolor: transparent;
+  --lew-radio-bgcolor-hover: transparent;
 }
 
 @mixin export-radio-bg-colors-dark() {
-  --lew-radio-bgcolor: var(--lew-form-bgcolor);
-  --lew-radio-border-color: #{get-color-value(dark.$dark-bgcolor, '6')};
+  --lew-radio-bgcolor: transparent;
+  --lew-radio-border-color: var(--lew-form-border-color);
   --lew-radio-border-color-hover: var(--lew-color-primary);
   --lew-radio-color: var(--lew-color-primary);
   --lew-radio-color-light: var(--lew-color-primary-light);
-  --lew-radio-block-bgcolor: #{get-color-value(dark.$dark-bgcolor, '3')};
-  --lew-radio-bgcolor-hover: #{get-color-value(dark.$dark-bgcolor, '2')};
+  --lew-radio-block-bgcolor: transparent;
+  --lew-radio-bgcolor-hover: transparent;
 }
 
 @mixin export-table-colors-light() {

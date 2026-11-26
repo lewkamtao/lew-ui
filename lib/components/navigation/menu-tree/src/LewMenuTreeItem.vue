@@ -340,7 +340,7 @@ const mainStyle = computed(() => ({
 .lew-menu-tree-item-main {
   display: flex;
   flex-direction: column;
-  background-color: var(--lew-form-bgcolor);
+  background-color: var(--lew-form-fill-bgcolor);
   border-radius: var(--lew-border-radius-medium);
   padding: 5px;
   margin-left: 20px;

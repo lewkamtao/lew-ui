@@ -282,8 +282,9 @@ defineExpose({ show, hide })
     }
   }
 
-  .lew-date-range-picker:hover {
+  .lew-date-range-picker:hover:not(.lew-date-range-picker-focus) {
     background-color: var(--lew-form-bgcolor-hover);
+    border-color: var(--lew-form-border-color-hover);
   }
 
   .lew-date-range-picker-focus {
@@ -293,6 +294,7 @@ defineExpose({ show, hide })
 
   .lew-date-range-picker-focus:hover {
     background-color: var(--lew-form-bgcolor-focus);
+    border-color: var(--lew-form-border-color-focus);
   }
 }
 

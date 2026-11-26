@@ -100,7 +100,9 @@ export default {
   upload: {
     dropActive: 'Suelte para comenzar la carga',
     click: 'Haga clic para cargar, ',
-    paste: 'pegue, ',
+    pasteLead: 'pegue con ',
+    pasteTail: ', ',
+    pasteHint: 'Pegue con {shortcut}',
     drag: 'o arrastre archivos aquí',
     accept: 'Admite la carga de {accept}',
     limit: 'Se pueden cargar un máximo de {limit} archivos',
@@ -128,5 +130,11 @@ export default {
   },
   empty: {
     title: 'Sin datos',
+  },
+  message: {
+    close: 'Cerrar',
+    requestSuccess: 'Solicitud correcta',
+    requestFail: 'Error al cargar. Inténtalo de nuevo.',
+    repeated: 'Repetido {count} veces',
   },
 }

@@ -21,6 +21,122 @@ export default {
     home: 'Home',
     install: 'Install',
     components: 'Components',
+    formDesigner: 'AI Form',
+  },
+  formDesigner: {
+    title: 'AI Form Designer',
+    preview: 'Preview',
+    validate: 'Validate',
+    reset: 'Reset',
+    copyJson: 'Copy JSON',
+    exportJson: 'Export JSON',
+    copied: 'JSON copied to clipboard',
+    copyFailed: 'Copy failed, please copy manually',
+    exported: 'JSON exported',
+    stats: '{groups} groups · {fields} fields',
+    untitled: 'Untitled Form',
+    empty: 'No form items yet. Describe what you need on the right to get started.',
+    validateFail: 'Validation failed, please check the form',
+    validatePass: 'Validation passed. Here is the form data',
+    formData: 'Form Data',
+    close: 'Close',
+    resetTitle: 'Restore Sample Form',
+    resetContent: 'The current design will be replaced by the sample form. Earlier versions in the conversation can still be restored.',
+    jsonTips: 'The exported JSON can be passed to LewForm directly via v-bind. Click Apply after editing to preview.',
+    jsonInvalid: 'Invalid JSON: {message}',
+    discard: 'Discard',
+    apply: 'Apply',
+    applied: 'Applied to preview',
+    assistant: 'AI Form Assistant',
+    settings: 'DeepSeek Settings',
+    clear: 'New Chat',
+    notConfigured: 'DeepSeek API Key is not configured yet',
+    configure: 'Configure',
+    welcomeTitle: 'Describe the form you need',
+    welcomeDesc: 'AI generates grouped Lew UI form configs. Keep chatting to adjust fields, layout and validation rules.',
+    example1: 'Employee onboarding form with four sections: basic info, contact, job info and emergency contact, in two columns',
+    example2: 'Customer account application: switch between individual and company, show business license and legal representative sections for companies',
+    example3: 'Tech conference registration form in one column, with attendee info, multi-select sessions, meal preference and notes',
+    inputPlaceholder: 'Describe the scenario, the fields you need, or what to change...',
+    sendHint: '{key} + Enter to send',
+    send: 'Generate',
+    stop: 'Stop',
+    thinking: 'Thinking',
+    generating: 'Generating form',
+    received: '{count} chars received',
+    stopped: 'Generation stopped',
+    defaultReply: 'Form updated',
+    currentVersion: 'Current',
+    restore: 'Restore this version',
+    restored: 'Version restored',
+    retry: 'Retry',
+    openSettings: 'Settings',
+    errorNetwork: 'Network request failed. Check your network, or make sure the API URL is reachable from the browser',
+    errorUnauthorized: 'The API Key is invalid or expired, please check the settings',
+    errorBalance: 'Insufficient DeepSeek account balance',
+    errorRateLimit: 'Too many requests, please try again later',
+    errorModel: 'The model "{model}" is not available on this API. Third-party proxy platforms often use different model names: open Settings and click "Fetch latest models" to see what is available, or enter the name the platform provides',
+    errorTruncated: 'The output was too long and got truncated. Simplify the request or adjust step by step',
+    errorHttp: 'Request failed',
+    errorParse: 'The AI response could not be parsed as a form config, please retry',
+    errorEmpty: 'The AI did not generate any valid form items, try rephrasing',
+    apiKeyRequired: 'Please enter the API Key',
+    baseURL: 'API URL',
+    baseURLTips: 'Defaults to the official DeepSeek API. An OpenAI-compatible proxy URL also works',
+    baseURLInvalid: 'Please enter a valid API URL',
+    model: 'Model',
+    modelHint: 'Not sure which to pick? The recommended setup works well',
+    modelRefresh: 'Fetch latest models',
+    modelRefreshNeedKey: 'Please fill in the API Key and API URL first',
+    modelRefreshed: 'Fetched {count} available models',
+    modelRefreshEmpty: 'The API returned no available models',
+    modelUnknownDesc: 'Provided by the current API with no description yet. Try it with a simple request first',
+    modelProxyHint: 'You are using a third-party API, where model names may differ from the official ones. Click "Fetch latest models" to see the models available to this key, or enter the model name below',
+    modelCustomPlaceholder: 'Enter a model name, such as deepseek-v4-flash from a proxy platform',
+    modelRequired: 'Please select or enter a model',
+    modelInvalid: 'The model name cannot contain spaces or special characters',
+    modelNotOffered: '"{model}" is not in the model list returned by this API and may not work',
+    modelContext: '{size} context',
+    tagRecommended: 'Recommended',
+    tagLatest: 'Latest',
+    tagNew: 'New',
+    modelCatalog: {
+      flash: {
+        name: 'DeepSeek V4.1 Flash',
+        short: 'V4.1 Flash',
+        desc: 'The latest generation. Fast and inexpensive, and ahead of V4 Pro overall in multiple benchmarks. The right choice for everyday form design.',
+      },
+      pro: {
+        name: 'DeepSeek V4 Pro',
+        short: 'V4 Pro',
+        desc: 'The previous flagship, costing roughly 3-4x as much as Flash. Pick it to compare results or if you prefer its output style.',
+      },
+    },
+    effort: 'Thinking effort',
+    effortHint: 'Deeper thinking yields more thorough linkage and validation rules, but takes longer',
+    effortUnsupported: 'Not supported by this model',
+    efforts: {
+      disabled: {
+        title: 'Fast',
+        desc: 'Generates without thinking in seconds. Good for small edits like adding fields or changing text and columns',
+      },
+      low: {
+        title: 'Light',
+        desc: 'Plans briefly before generating. The best balance of speed and quality for everyday forms',
+      },
+      high: {
+        title: 'Deep',
+        desc: 'Works through linkage and validation rules carefully. Good for rule-heavy forms like approvals or account opening',
+      },
+      max: {
+        title: 'Max',
+        desc: 'The most thorough and the slowest. Good for large forms with dozens of fields and cross-section linkage',
+      },
+    },
+    keyNotice: 'The API Key is only stored in this browser, and requests are sent directly from the browser to the API URL you configured.',
+    cancel: 'Cancel',
+    save: 'Save',
+    saved: 'Settings saved',
   },
   base: {
     base: 'Base',
@@ -65,34 +181,34 @@ export default {
       },
     },
     avatar: {
-      name: 'Avatar',
-      description:
+      'name': 'Avatar',
+      'description':
         'A delicate avatar component, supporting image, icon, and text forms',
-      demo1: {
+      'demo1': {
         title: 'Basic Usage',
       },
-      demo2: {
+      'demo2': {
         title: 'Status',
       },
-      demo3: {
+      'demo3': {
         title: 'Default Avatar',
       },
-      demo4: {
+      'demo4': {
         title: 'Shape',
         description:
           'Control the shape of the avatar through `shape`, optional values are `circle`, `square`, `sharp`.',
       },
-      demo5: {
+      'demo5': {
         title: 'Slots',
         description:
           'Supports `default` custom content, `icon` for empty state, and `error` for load failure.',
       },
-      demo6: {
+      'demo6': {
         title: 'Avatar Group',
         description:
           'Use `LewAvatarGroup` to stack avatars. Set `max` to limit visible count and show the rest as +N.',
       },
-      props: {
+      'props': {
         size: 'Size, accepts number or string with unit',
         loading: 'Show Loading Status',
         shape: 'Shape',
@@ -110,7 +226,7 @@ export default {
         shape: 'Unified child shape; individual avatar shape wins when set',
         overlap: 'Overlap spacing between avatars',
       },
-      slots: {
+      'slots': {
         default: 'Custom avatar content, highest priority',
         icon: 'Custom icon when there is no image or name',
         error: 'Custom content when image loading fails',
@@ -119,7 +235,7 @@ export default {
         default: 'Avatar list',
         rest: 'Custom rest-count avatar, params: { rest }',
       },
-      emits: {
+      'emits': {
         load: 'Emitted when the image loads successfully',
         error: 'Emitted when the image fails to load',
       },
@@ -435,9 +551,16 @@ export default {
       demo6: {
         title: 'Form Item Async Loading',
       },
+      demo7: {
+        title: 'Form Groups',
+        description:
+          'Use ```groups``` to split the form into sections. Each group can set its own columns, collapse state and visibility. Groups containing errors expand automatically on validation, and hidden groups are skipped.',
+      },
       props: {
         options:
           'Array of configuration options defining the form structure and content',
+        groups:
+          'Group configuration that splits form items into sections; when used together with options, options are rendered first',
         size: 'Overall size of the form, affecting the size of all form items',
         width:
           'Overall width of the form, supporting numbers (pixels) or percentage strings',
@@ -475,12 +598,25 @@ export default {
         outputFormat: 'Formatting method for output parameters',
         inputFormat: 'Formatting method for input parameters',
       },
+      formGroup: {
+        key: 'Unique key of the group, used by toggleGroup',
+        title: 'Group title',
+        description: 'Group description',
+        columns: 'Number of form items per row inside the group, inherits the form columns when not set',
+        collapsible: 'Whether the group can be collapsed',
+        collapsed: 'Initial collapsed state of a collapsible group',
+        visible: 'Whether the group is visible, supports boolean, expression string (e.g. "type == \'company\'") or function',
+        options: 'Form item configuration inside the group, same structure as the options prop',
+      },
       emits: {
         mounted: 'Triggered when the form item is mounted',
       },
       methods: {
         getForm: 'Get the form',
         setForm: 'Set the form',
+        validate: 'Validate the form and resolve whether it passes; groups containing errors expand automatically',
+        resetError: 'Clear all validation errors',
+        toggleGroup: 'Toggle the collapsed state of a group, pass collapsed to collapse or expand explicitly',
       },
     },
     input: {
@@ -1802,8 +1938,7 @@ export default {
     },
     message: {
       name: 'Message',
-      description:
-        'Lightweight information feedback, making prompts more concise',
+      description: 'Lightweight feedback that stays while you are reading',
       demo1: {
         title: 'Basic Usage',
       },
@@ -1814,15 +1949,21 @@ export default {
         title: 'Simulate Request',
       },
       demo4: {
-        title: 'Stack Effect',
+        title: 'Several Messages',
       },
       emits: {
         close: 'Triggered when closed',
       },
+      methods: {
+        close: 'Close a message by id',
+        request: 'Show a loading message, then replace it in place with the result',
+      },
       props: {
         type: 'Type',
         content: 'Content',
-        duration: 'Duration',
+        duration: 'Time before auto close, in ms. 0 keeps it until dismissed',
+        id: 'Message id. The same id updates the existing message',
+        onClose: 'Called after this message closes',
       },
     },
     notification: {

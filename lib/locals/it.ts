@@ -100,7 +100,9 @@ export default {
   upload: {
     dropActive: 'Rilascia per iniziare il caricamento',
     click: 'Clicca per caricare, ',
-    paste: 'incolla, ',
+    pasteLead: 'incolla con ',
+    pasteTail: ', ',
+    pasteHint: 'Incolla con {shortcut}',
     drag: 'o trascina i file qui',
     accept: 'Supporta il caricamento di {accept}',
     limit: 'È possibile caricare un massimo di {limit} file',
@@ -128,5 +130,11 @@ export default {
   },
   empty: {
     title: 'Nessun dato',
+  },
+  message: {
+    close: 'Chiudi',
+    requestSuccess: 'Richiesta riuscita',
+    requestFail: 'Caricamento non riuscito. Riprova.',
+    repeated: 'Ripetuto {count} volte',
   },
 }

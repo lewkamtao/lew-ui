@@ -101,7 +101,9 @@ export default {
   upload: {
     dropActive: 'Loslassen, um mit dem Upload zu beginnen',
     click: 'Klicken zum Hochladen, ',
-    paste: 'Einfügen, ',
+    pasteLead: 'mit ',
+    pasteTail: ' einfügen, ',
+    pasteHint: 'Mit {shortcut} einfügen',
     drag: 'oder Dateien hierher ziehen',
     accept: 'Unterstützt {accept}',
     limit: 'Maximal {limit} Dateien',
@@ -129,5 +131,11 @@ export default {
   },
   empty: {
     title: 'Keine Daten',
+  },
+  message: {
+    close: 'Schließen',
+    requestSuccess: 'Anfrage erfolgreich',
+    requestFail: 'Laden fehlgeschlagen. Bitte erneut versuchen.',
+    repeated: '{count}-mal wiederholt',
   },
 }

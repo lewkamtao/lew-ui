@@ -130,7 +130,7 @@ const getTips = computed(() => (index: number) => {
         :fill="
           Number(tobeValue) >= i
             ? 'var(--lew-color-yellow)'
-            : 'var(--lew-form-bgcolor)'
+            : 'var(--lew-form-fill-bgcolor)'
         "
         type="star"
         :stroke-width="0"

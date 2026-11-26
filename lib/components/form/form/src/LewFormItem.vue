@@ -102,8 +102,9 @@ function validate() {
   const field = props.field
   const data = formData.value
 
-  schema
-    .validateAt(field, data)
+  // validateAt throws synchronously when the path is missing from the schema
+  Promise.resolve()
+    .then(() => schema.validateAt(field, data))
     .then(() => {
       errMsg.value = ''
     })

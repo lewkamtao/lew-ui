@@ -243,9 +243,9 @@ const getStatusText = computed(() => (item: LewUploadFileItem) => {
   .lew-upload-file-item {
     position: relative;
     background-color: var(--lew-bgcolor-0);
-    border: 1px var(--lew-bgcolor-3) solid;
+    border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
     border-radius: var(--lew-border-radius-small);
-    box-shadow: 0px 1px 5px rgba($color: #000000, $alpha: 0.07);
+    box-shadow: var(--lew-form-box-shadow);
     box-sizing: border-box;
 
     .lew-upload-reupload-btn,

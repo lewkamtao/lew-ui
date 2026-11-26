@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import CommonIcon from 'lew-ui/_components/CommonIcon.vue'
-import { LewFlex } from 'lew-ui/components/general/flex'
 import { LewTooltip } from 'lew-ui/directives/tooltip'
 import { locale } from 'lew-ui/locals'
 import { any2px, object2class } from 'lew-ui/utils'
@@ -64,18 +63,11 @@ const getInputNumberViewStyle = computed(() => {
 const getIconSize = computed(() => {
   const { size } = props
   const sizeMap: Record<string, number> = {
-    small: 12,
-    medium: 14,
-    large: 16,
+    small: 10,
+    medium: 12,
+    large: 14,
   }
   return sizeMap[size]
-})
-
-const getControlStyle = computed(() => {
-  const { size } = props
-  return {
-    height: `var(--lew-form-item-height-${size})`,
-  }
 })
 
 // Methods
@@ -213,32 +205,28 @@ defineExpose({ focus, validCheck })
       @change="changeFn"
       @focus="focusFn"
     >
-    <LewFlex
-      :style="getControlStyle"
-      direction="y"
-      x="end"
-      gap="2px"
+    <div
       class="lew-input-number-control"
       @mouseenter="isFocus = true"
       @mouseleave="isFocus = false"
     >
-      <CommonIcon
+      <div
         class="lew-input-number-icon"
-        :size="getIconSize"
-        type="chevron-up"
         @mousedown="plus"
         @mouseup="clearTimer"
         @mouseleave="clearTimer"
-      />
-      <CommonIcon
+      >
+        <CommonIcon :size="getIconSize" type="chevron-up" />
+      </div>
+      <div
         class="lew-input-number-icon"
-        :size="getIconSize"
-        type="chevron-down"
         @mousedown="minus"
         @mouseup="clearTimer"
         @mouseleave="clearTimer"
-      />
-    </LewFlex>
+      >
+        <CommonIcon :size="getIconSize" type="chevron-down" />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -295,35 +283,46 @@ defineExpose({ focus, validCheck })
   }
 
   .lew-input-number-control {
+    box-sizing: border-box;
+    display: flex;
     flex-shrink: 0;
-    width: 30px;
+    flex-direction: column;
+    gap: 2px;
+    align-self: stretch;
+    width: 24px;
     height: 100%;
+    padding: 4px 4px 4px 2px;
     cursor: default;
     user-select: none;
-    padding-right: 2px;
 
     .lew-input-number-icon {
-      width: 100%;
-      border-radius: 4px;
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 0;
       cursor: pointer;
-      transition: all 0.1s;
-      transform: scale(1);
+      border-radius: 4px;
       opacity: 1;
+      transform: scale(1);
+      transition: all 0.1s;
     }
 
     .lew-input-number-icon:active {
-      transform: scale(0.95);
       opacity: 0.7;
+      transform: scale(0.95);
     }
   }
 }
 
-.lew-input-number-view:hover {
+.lew-input-number-view:hover:not(:focus-within):not(.lew-input-number-view-focus):not(.lew-input-number-view-disabled) {
   background-color: var(--lew-form-bgcolor-hover);
+  border-color: var(--lew-form-border-color-hover);
 
   .lew-input-number-control {
     .lew-input-number-icon {
-      background-color: var(--lew-bgcolor-0);
+      background-color: var(--lew-form-fill-bgcolor);
     }
   }
 }
@@ -335,7 +334,7 @@ defineExpose({ focus, validCheck })
 
   .lew-input-number-control {
     .lew-input-number-icon {
-      background-color: var(--lew-bgcolor-3);
+      background-color: var(--lew-form-fill-bgcolor-hover);
     }
   }
 }
@@ -347,8 +346,22 @@ defineExpose({ focus, validCheck })
 
   .lew-input-number-control {
     .lew-input-number-icon {
-      background-color: var(--lew-bgcolor-3) !important;
+      background-color: var(--lew-form-fill-bgcolor-hover) !important;
     }
+  }
+}
+
+.lew-input-number-view-size-small {
+  .lew-input-number-control {
+    width: 21px;
+    padding-right: 3px;
+  }
+}
+
+.lew-input-number-view-size-large {
+  .lew-input-number-control {
+    width: 27px;
+    padding-right: 5px;
   }
 }
 

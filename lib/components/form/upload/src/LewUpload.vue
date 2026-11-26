@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { LewUploadFileItem, LewUploadStatus } from 'lew-ui/types'
-import { useClipboardItems } from '@vueuse/core'
 import CommonIcon from 'lew-ui/_components/CommonIcon.vue'
 import { LewFlex } from 'lew-ui/components/general/flex'
 import { LewTooltip } from 'lew-ui/directives/tooltip'
@@ -21,8 +20,6 @@ const app = getCurrentInstance()?.appContext.app
 if (app && !app.directive('tooltip')) {
   app.use(LewTooltip)
 }
-
-const { isSupported } = useClipboardItems({ read: true })
 
 const tipFontSizeMap: Record<string, number> = {
   small: 14,
@@ -60,7 +57,27 @@ const inputClickRef = ref<HTMLInputElement | null>(null)
 const inputPasteRef = ref<HTMLInputElement | null>(null)
 const dropActive = ref(false)
 const modelValue = defineModel<LewUploadFileItem[]>()
-const isFocus = ref(false)
+const isHover = ref(false)
+
+const pasteKeys = computed(() => {
+  if (typeof navigator === 'undefined')
+    return ['Ctrl', 'V']
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } }
+  const platform = nav.userAgentData?.platform || navigator.platform || ''
+  return /mac|iphone|ipad|ipod/i.test(platform) ? ['⌘', 'V'] : ['Ctrl', 'V']
+})
+
+const pasteHint = computed(() => locale.t('upload.pasteHint', { shortcut: pasteKeys.value.join(' + ') }))
+
+function onUploadEnter() {
+  isHover.value = true
+  inputPasteRef.value?.focus()
+}
+
+function onUploadLeave() {
+  isHover.value = false
+  inputPasteRef.value?.blur()
+}
 
 const formMethods: any = inject('formMethods', {})
 
@@ -334,14 +351,18 @@ const getTips = computed(() => {
     />
     <label
       v-show="(modelValue || []).length < limit"
+      v-tooltip="{
+        content: viewMode === 'card' ? pasteHint : '',
+        trigger: 'mouseenter',
+      }"
       class="lew-upload-label"
       :class="getUploadLabelClass"
       :style="{
         width: viewMode === 'list' ? '100%' : `${any2px(getCardSize[size])}`,
         height: viewMode === 'list' ? 'auto' : `${any2px(getCardSize[size])}`,
       }"
-      @mouseenter="inputPasteRef?.focus()"
-      @mouseleave="inputPasteRef?.blur()"
+      @mouseenter="onUploadEnter"
+      @mouseleave="onUploadLeave"
     >
       <LewFlex
         ref="dropRef"
@@ -369,13 +390,8 @@ const getTips = computed(() => {
           }"
           class="lew-upload-tip"
         >
-          {{
-            dropActive
-              ? locale.t("upload.dropActive")
-              : `${locale.t("upload.click")}${
-                isSupported && isFocus ? locale.t("upload.paste") : ""
-              }${locale.t("upload.drag")}`
-          }}
+          <template v-if="dropActive">{{ locale.t('upload.dropActive') }}</template>
+          <template v-else>{{ locale.t('upload.click') }}<template v-if="isHover">{{ locale.t('upload.pasteLead') }}<span class="lew-upload-keys"><kbd class="lew-upload-kbd">{{ pasteKeys[0] }}</kbd><span class="lew-upload-kbd-plus">+</span><kbd class="lew-upload-kbd">{{ pasteKeys[1] }}</kbd></span>{{ locale.t('upload.pasteTail') }}</template>{{ locale.t('upload.drag') }}</template>
         </div>
         <div
           v-if="viewMode === 'list'"
@@ -399,8 +415,6 @@ const getTips = computed(() => {
           class="lew-upload-input"
           type="text"
           @paste="pasteUpload"
-          @focus="isFocus = true"
-          @blur="isFocus = false"
         >
       </LewFlex>
     </label>
@@ -422,11 +436,14 @@ const getTips = computed(() => {
   .lew-upload {
     position: relative;
     width: 100%;
-    border: 1px var(--lew-form-border-color-hover) dashed;
+    border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
     background-color: var(--lew-form-bgcolor);
     border-radius: var(--lew-border-radius-small);
     box-sizing: border-box;
-    transition: all var(--lew-form-transition-ease);
+    transition:
+      border-color var(--lew-form-transition-ease),
+      background-color var(--lew-form-transition-ease),
+      box-shadow var(--lew-form-transition-ease);
     cursor: pointer;
     box-shadow: var(--lew-form-box-shadow);
 
@@ -436,7 +453,36 @@ const getTips = computed(() => {
     }
 
     .lew-upload-tip {
-      transition: all var(--lew-form-transition-ease);
+      transition: color var(--lew-form-transition-ease);
+    }
+
+    .lew-upload-keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin: 0 3px;
+      vertical-align: 1px;
+    }
+
+    .lew-upload-kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 5px;
+      height: 18px;
+      border: var(--lew-form-border-width) solid var(--lew-form-border-color);
+      border-radius: 4px;
+      background-color: var(--lew-bgcolor-0);
+      box-shadow: var(--lew-form-box-shadow);
+      color: var(--lew-text-color-1);
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .lew-upload-kbd-plus {
+      color: var(--lew-text-color-3);
+      font-size: 12px;
+      line-height: 1;
     }
 
     .lew-upload-max-size {
@@ -494,19 +540,25 @@ const getTips = computed(() => {
     height: 100%;
   }
 
-  .lew-upload:hover {
+  .lew-upload:hover:not(.lew-upload-drop-active) {
+    border-color: var(--lew-form-border-color-hover);
+    background-color: var(--lew-form-bgcolor);
+  }
+
+  .lew-upload:active:not(.lew-upload-drop-active) {
     border-color: var(--lew-form-border-color-focus);
-    background-color: var(--lew-color-primary-light);
+    background-color: var(--lew-form-bgcolor);
   }
 
   .lew-upload-drop-active {
     border-color: var(--lew-form-border-color-focus);
-    background-color: var(--lew-color-primary-light);
-  }
+    background-color: color-mix(in srgb, var(--lew-color-primary) 10%, var(--lew-bgcolor-0));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--lew-color-primary) 16%, transparent);
 
-  .lew-upload:active {
-    border-color: var(--lew-form-border-color-focus);
-    background-color: var(--lew-form-bgcolor-focus);
+    .lew-upload-icon,
+    .lew-upload-tip {
+      color: var(--lew-color-primary);
+    }
   }
 
   .lew-upload-file-list {
@@ -515,9 +567,9 @@ const getTips = computed(() => {
     .lew-upload-file-item {
       position: relative;
       background-color: var(--lew-bgcolor-0);
-      border: 1px var(--lew-bgcolor-3) solid;
+      border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
       border-radius: var(--lew-border-radius-small);
-      box-shadow: 0px 1px 5px rgba($color: #000000, $alpha: 0.07);
+      box-shadow: var(--lew-form-box-shadow);
       box-sizing: border-box;
 
       .lew-upload-reupload-btn,

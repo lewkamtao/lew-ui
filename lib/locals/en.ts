@@ -100,7 +100,9 @@ export default {
   upload: {
     dropActive: 'Release to start uploading',
     click: 'Click to upload, ',
-    paste: 'paste, ',
+    pasteLead: 'press ',
+    pasteTail: ' to paste, ',
+    pasteHint: 'Press {shortcut} to paste',
     drag: 'or drag files here',
     accept: 'Support uploading {accept}',
     limit: 'Maximum {limit} files can be uploaded',
@@ -128,5 +130,11 @@ export default {
   },
   empty: {
     title: 'No data',
+  },
+  message: {
+    close: 'Close',
+    requestSuccess: 'Request succeeded',
+    requestFail: 'Request failed. Please try again.',
+    repeated: 'Repeated {count} times',
   },
 }

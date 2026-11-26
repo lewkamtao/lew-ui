@@ -2,29 +2,38 @@ import type {
   LewMessageInstance,
   LewMessageMethod,
   LewMessageOptions,
-  LewMessageRequestErrorResult,
-  LewMessageRequestOptions,
   LewMessageRequestResult,
   LewMessageType,
 } from 'lew-ui/types'
+import { locale } from 'lew-ui/locals'
+import { getUniqueId } from 'lew-ui/utils'
 import { h, render } from 'vue'
 import MessageContainer from './MessageContainer.vue'
 
+interface MessageAddOptions {
+  type: string
+  content: string
+  duration: number
+  customId?: string
+  onClose?: () => void
+}
+
 interface MessageContainerExposed {
-  add: (
-    type: string,
-    content: string,
-    duration: number,
-    customId?: string,
-  ) => string
+  add: (options: MessageAddOptions) => string
   remove: (id: string) => void
   closeByCustomId: (customId: string) => void
 }
+
+const MESSAGE_TYPES: LewMessageType[] = ['warning', 'error', 'info', 'normal', 'success', 'loading']
+const MIN_LOADING_MS = 250
 
 let containerInstance: MessageContainerExposed | null = null
 let containerElement: HTMLDivElement | null = null
 
 function getContainer(): MessageContainerExposed | null {
+  if (typeof document === 'undefined')
+    return null
+
   if (!containerInstance) {
     containerElement = document.createElement('div')
     containerElement.setAttribute('data-lew-message-root', '')
@@ -46,18 +55,83 @@ export function destroyMessageContainer(): void {
   }
 }
 
+function normalizeDuration(duration: unknown, fallback = 3000): number {
+  if (typeof duration !== 'number' || Number.isNaN(duration))
+    return fallback
+  if (duration <= 0)
+    return 0
+  return duration
+}
+
+function normalizeType(type: unknown): LewMessageType | null {
+  if (typeof type === 'string' && MESSAGE_TYPES.includes(type as LewMessageType))
+    return type as LewMessageType
+  return null
+}
+
+function showMessage(options: {
+  type: string
+  content: string
+  duration: number
+  id?: string
+  onClose?: () => void
+}) {
+  const container = getContainer()
+  if (!container) {
+    console.warn('[LewMessage] Failed to create message container')
+    return
+  }
+  container.add({
+    type: options.type,
+    content: options.content,
+    duration: options.duration,
+    customId: options.id,
+    onClose: typeof options.onClose === 'function' ? options.onClose : undefined,
+  })
+}
+
 function createMessage(type: LewMessageType): LewMessageMethod {
   return (e: string | LewMessageOptions) => {
     const options = typeof e === 'string' ? { content: e } : e
-    const { content, duration = 3000, id } = options
+    showMessage({
+      type,
+      content: options.content || '',
+      duration: normalizeDuration(options.duration),
+      id: options.id,
+      onClose: options.onClose,
+    })
+  }
+}
 
-    const container = getContainer()
-    if (!container) {
-      console.warn('[LewMessage] Failed to create message container')
-      return
+function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+async function waitMinLoading(startedAt: number) {
+  const elapsed = Date.now() - startedAt
+  if (elapsed < MIN_LOADING_MS)
+    await sleep(MIN_LOADING_MS - elapsed)
+}
+
+function readRequestError(error: unknown): { content: string, duration: number } {
+  if (typeof error === 'string' && error) {
+    return { content: error, duration: 3000 }
+  }
+  if (error && typeof error === 'object') {
+    const record = error as { content?: unknown, duration?: unknown, message?: unknown }
+    const content = typeof record.content === 'string'
+      ? record.content
+      : typeof record.message === 'string' && record.message
+        ? record.message
+        : locale.t('message.requestFail')
+    return {
+      content,
+      duration: normalizeDuration(record.duration),
     }
-
-    container.add(type, content || '', duration, id)
+  }
+  return {
+    content: locale.t('message.requestFail'),
+    duration: 3000,
   }
 }
 
@@ -74,77 +148,49 @@ const LewMessage: LewMessageInstance = {
 
   close: ({ id }: { id: string }) => {
     const container = getContainer()
-    if (container) {
+    if (container)
       container.closeByCustomId(id)
-    }
   },
 
-  request: async (
-    { loadingMessage }: LewMessageRequestOptions,
-    asyncFn: () => Promise<LewMessageRequestResult>,
-  ) => {
+  request: async ({ loadingMessage }, asyncFn) => {
+    const loadingId = getUniqueId()
+    const startedAt = Date.now()
+
+    LewMessage.loading({
+      id: loadingId,
+      content: loadingMessage,
+      duration: 0,
+    })
+
     try {
-      LewMessage.loading({
-        id: 'lew-request-loading',
-        content: loadingMessage,
-        duration: 0,
+      const result: LewMessageRequestResult | undefined = await asyncFn()
+      await waitMinLoading(startedAt)
+      const type = normalizeType(result?.type) ?? 'success'
+      LewMessage[type]({
+        id: loadingId,
+        content: result?.content ?? locale.t('message.requestSuccess'),
+        duration: normalizeDuration(result?.duration),
       })
-
-      const startTime = Date.now()
-
-      asyncFn()
-        .then(
-          async ({
-            content = '请求成功！',
-            duration = 3000,
-            type = 'success',
-          }: LewMessageRequestResult) => {
-            const endTime = Date.now()
-            const delay = 250
-            if (endTime - startTime < delay) {
-              await new Promise(resolve =>
-                setTimeout(resolve, delay - (endTime - startTime)),
-              )
-            }
-            LewMessage.close({ id: 'lew-request-loading' })
-            const messageMethod = LewMessage[type as keyof typeof LewMessage] as LewMessageMethod
-            if (typeof messageMethod === 'function') {
-              messageMethod({ content, duration })
-            }
-          },
-        )
-        .catch(
-          ({
-            content = '加载失败！',
-            duration = 3000,
-          }: LewMessageRequestErrorResult) => {
-            LewMessage.close({ id: 'lew-request-loading' })
-            LewMessage.error({
-              id: 'lew-request-fail',
-              content,
-              duration,
-            })
-          },
-        )
     }
-    catch (err) {
-      console.error('Request error:', err)
+    catch (error) {
+      await waitMinLoading(startedAt)
+      const { content, duration } = readRequestError(error)
       LewMessage.error({
-        id: 'lew-request-loading',
-        content: 'An error occurred',
-        duration: 3000,
+        id: loadingId,
+        content,
+        duration,
       })
     }
   },
 
   message: ({ type, e }: { type: string, e: LewMessageOptions }) => {
-    const container = getContainer()
-    if (!container) {
-      console.warn('[LewMessage] Failed to create message container')
-      return
-    }
-    const { content, duration = 3000, id } = e
-    container.add(type, content || '', duration, id)
+    showMessage({
+      type,
+      content: e.content || '',
+      duration: normalizeDuration(e.duration),
+      id: e.id,
+      onClose: e.onClose,
+    })
   },
 }
 

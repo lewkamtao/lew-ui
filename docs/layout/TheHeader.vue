@@ -130,6 +130,9 @@ getInitialLocale().then((locale) => {
       <div class="menu-item" @click="goToPage('/Image')">
         {{ docsLocale.t("home.components") }}
       </div>
+      <div class="menu-item" @click="goToPage('/FormDesigner')">
+        {{ docsLocale.t("home.formDesigner") }}
+      </div>
     </lew-flex>
     <lew-flex gap="15px" x="end" class="menu">
       <div v-if="isDev" class="menu-item menu-item-icon" @click="goToSettings">

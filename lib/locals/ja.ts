@@ -100,7 +100,9 @@ export default {
   upload: {
     dropActive: 'ドロップしてアップロードを開始',
     click: 'クリックして、',
-    paste: '貼り付けて、',
+    pasteLead: '',
+    pasteTail: ' で貼り付け、',
+    pasteHint: '{shortcut} で貼り付け',
     drag: 'またはファイルをここにドラッグ',
     accept: '{accept}形式のファイルに対応',
     limit: '最大{limit}個のファイルをアップロード可能',
@@ -128,5 +130,11 @@ export default {
   },
   empty: {
     title: 'データがありません',
+  },
+  message: {
+    close: '閉じる',
+    requestSuccess: 'リクエストが成功しました',
+    requestFail: '読み込みに失敗しました。もう一度お試しください',
+    repeated: '{count} 回繰り返し',
   },
 }

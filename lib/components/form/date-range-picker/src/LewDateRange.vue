@@ -590,7 +590,7 @@ const headDate = computed(() => {
           color: var(--lew-form-placeholder-color);
           border-radius: 50%;
           transition: all 0.1s ease;
-          border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
+          border: var(--lew-form-border-width) transparent solid;
         }
 
         .lew-date-value-selected {

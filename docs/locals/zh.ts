@@ -21,6 +21,122 @@ export default {
     home: '首页',
     install: '安装',
     components: '组件',
+    formDesigner: 'AI 表单',
+  },
+  formDesigner: {
+    title: 'AI 表单设计',
+    preview: '预览',
+    validate: '校验',
+    reset: '重置',
+    copyJson: '复制 JSON',
+    exportJson: '导出 JSON',
+    copied: 'JSON 已复制到剪贴板',
+    copyFailed: '复制失败，请手动复制',
+    exported: 'JSON 已导出',
+    stats: '{groups} 个分组 · {fields} 个字段',
+    untitled: '未命名表单',
+    empty: '还没有表单项，在右侧描述你的需求开始生成',
+    validateFail: '校验未通过，请检查表单',
+    validatePass: '校验通过，以下是表单数据',
+    formData: '表单数据',
+    close: '关闭',
+    resetTitle: '恢复示例表单',
+    resetContent: '当前设计将被替换为示例表单，对话中的历史版本仍可回退。',
+    jsonTips: '导出的 JSON 可通过 v-bind 直接传给 LewForm 使用，修改后点击「应用」即可预览',
+    jsonInvalid: 'JSON 格式错误：{message}',
+    discard: '撤销修改',
+    apply: '应用',
+    applied: '已应用到预览',
+    assistant: 'AI 表单助手',
+    settings: 'DeepSeek 配置',
+    clear: '新对话',
+    notConfigured: '尚未配置 DeepSeek API Key',
+    configure: '去配置',
+    welcomeTitle: '描述你想要的表单',
+    welcomeDesc: 'AI 会生成带分组的 Lew UI 表单配置，你可以继续对话调整字段、布局与校验规则',
+    example1: '员工入职登记表，包含基本信息、联系方式、岗位信息和紧急联系人四个板块，两列布局',
+    example2: '企业客户开户申请：区分个人和企业两种类型，选择企业时显示营业执照与法人信息板块',
+    example3: '技术大会报名表，单列布局，包含参会人信息、参会场次多选、餐饮偏好和备注',
+    inputPlaceholder: '描述业务场景、需要的字段，或想调整的地方…',
+    sendHint: '{key} + Enter 发送',
+    send: '生成',
+    stop: '停止',
+    thinking: '正在思考',
+    generating: '正在生成表单',
+    received: '已接收 {count} 字符',
+    stopped: '已停止生成',
+    defaultReply: '表单已更新',
+    currentVersion: '当前版本',
+    restore: '回退到此版本',
+    restored: '已回退到该版本',
+    retry: '重试',
+    openSettings: '修改配置',
+    errorNetwork: '网络请求失败，请检查网络，或确认接口地址可以在浏览器中直接访问',
+    errorUnauthorized: 'API Key 无效或已过期，请检查配置',
+    errorBalance: 'DeepSeek 账户余额不足',
+    errorRateLimit: '请求过于频繁，请稍后再试',
+    errorModel: '当前接口无法使用模型「{model}」。如果用的是第三方中转平台，模型名通常和官方不同：点「修改配置」→「获取最新模型」查看可用模型，或手动填写平台提供的模型名',
+    errorTruncated: '输出内容过长被截断，请精简需求或分步调整',
+    errorHttp: '请求失败',
+    errorParse: 'AI 返回的内容无法解析为表单配置，请重试',
+    errorEmpty: 'AI 未生成有效的表单项，请换个说法试试',
+    apiKeyRequired: '请输入 API Key',
+    baseURL: '接口地址',
+    baseURLTips: '默认为 DeepSeek 官方地址，也可以填写兼容 OpenAI 协议的代理地址',
+    baseURLInvalid: '请输入有效的接口地址',
+    model: '模型',
+    modelHint: '不确定选哪个？保持推荐配置即可',
+    modelRefresh: '获取最新模型',
+    modelRefreshNeedKey: '请先填写 API Key 和接口地址',
+    modelRefreshed: '已获取 {count} 个可用模型',
+    modelRefreshEmpty: '接口没有返回可用的模型',
+    modelUnknownDesc: '由当前接口提供的模型，暂无介绍，建议先用简单需求试试效果',
+    modelProxyHint: '你使用的是第三方接口，平台上的模型名可能和官方不同。建议先点「获取最新模型」查看这个 Key 可用的模型，或在下方手动填写平台提供的模型名',
+    modelCustomPlaceholder: '手动填写模型名，如中转平台提供的 deepseek-v4-flash',
+    modelRequired: '请选择或填写模型',
+    modelInvalid: '模型名不能包含空格或特殊字符',
+    modelNotOffered: '当前接口返回的模型中没有「{model}」，可能无法调用',
+    modelContext: '上下文 {size}',
+    tagRecommended: '推荐',
+    tagLatest: '最新',
+    tagNew: '新上线',
+    modelCatalog: {
+      flash: {
+        name: 'DeepSeek V4.1 Flash',
+        short: 'V4.1 Flash',
+        desc: '最新一代模型，生成快、费用低，多方评测中综合表现已超过 V4 Pro。日常设计表单选它就够了。',
+      },
+      pro: {
+        name: 'DeepSeek V4 Pro',
+        short: 'V4 Pro',
+        desc: '上一代旗舰模型，费用约为 Flash 的 3~4 倍。想对比效果，或更习惯它的输出风格时再选。',
+      },
+    },
+    effort: '思考强度',
+    effortHint: '思考越深，字段联动和校验规则越周全，但等待时间也越长',
+    effortUnsupported: '当前模型不支持该强度',
+    efforts: {
+      disabled: {
+        title: '快速',
+        desc: '不思考直接生成，几秒出结果。适合加字段、改文案、调列数等小改动',
+      },
+      low: {
+        title: '轻度思考',
+        desc: '先简单规划再生成，速度和质量最均衡，适合日常设计表单',
+      },
+      high: {
+        title: '深度思考',
+        desc: '仔细推敲联动和校验规则，适合审批、开户等规则较多的业务表单',
+      },
+      max: {
+        title: '极致思考',
+        desc: '思考最充分、耗时最长，适合几十个字段、多板块联动的大型表单',
+      },
+    },
+    keyNotice: 'API Key 仅保存在当前浏览器本地，请求会直接从浏览器发送到你配置的接口地址。',
+    cancel: '取消',
+    save: '保存',
+    saved: '配置已保存',
   },
   base: {
     base: '基础',
@@ -63,33 +179,33 @@ export default {
       },
     },
     avatar: {
-      name: '头像 Avatar',
-      description: '一个精致的头像组件，支持图片、图标和文字三种形式',
-      demo1: {
+      'name': '头像 Avatar',
+      'description': '一个精致的头像组件，支持图片、图标和文字三种形式',
+      'demo1': {
         title: '基础用法',
       },
-      demo2: {
+      'demo2': {
         title: '状态',
       },
-      demo3: {
+      'demo3': {
         title: '默认头像',
       },
-      demo4: {
+      'demo4': {
         title: '形状',
         description:
           '通过 shape 控制头像的形状, 可选值为 ```circle``` ```square``` ```sharp```。',
       },
-      demo5: {
+      'demo5': {
         title: '插槽',
         description:
           '支持 ```default``` 自定义内容、```icon``` 默认图标、```error``` 加载失败内容。',
       },
-      demo6: {
+      'demo6': {
         title: '头像组',
         description:
           '使用 ```LewAvatarGroup``` 叠放展示多个头像，可通过 ```max``` 限制数量并显示剩余计数。',
       },
-      props: {
+      'props': {
         size: '尺寸，支持数字或带单位字符串',
         loading: '是否显示加载中状态',
         shape: '形状',
@@ -107,7 +223,7 @@ export default {
         shape: '统一设置子头像形状，子项单独设置时优先生效',
         overlap: '头像重叠间距',
       },
-      slots: {
+      'slots': {
         default: '自定义头像内容，优先级最高',
         icon: '无图片且无名称时的自定义图标',
         error: '图片加载失败时的自定义内容',
@@ -116,7 +232,7 @@ export default {
         default: '头像列表',
         rest: '自定义剩余数量头像，参数为 { rest }',
       },
-      emits: {
+      'emits': {
         load: '图片加载成功时触发',
         error: '图片加载失败时触发',
       },
@@ -454,8 +570,14 @@ export default {
       demo6: {
         title: '表单项异步加载',
       },
+      demo7: {
+        title: '表单分组',
+        description:
+          '通过 ```groups``` 将表单划分为多个板块，每个分组可单独设置列数、折叠和显隐；校验失败时会自动展开包含错误的分组，隐藏的分组不参与校验。',
+      },
       props: {
         options: '定义表单结构和内容的配置选项数组',
+        groups: '分组配置，将表单项划分为多个板块，与 options 同时存在时 options 渲染在最前',
         size: '表单整体尺寸，影响所有表单项大小',
         width: '表单整体宽度，支持数字（像素）或百分比字符串',
         columns: '每行显示的表单项数量，最大值为4',
@@ -485,6 +607,16 @@ export default {
         outputFormat: '出参时的格式化方法',
         inputFormat: '入参时的格式化方法',
       },
+      formGroup: {
+        key: '分组唯一标识，用于 toggleGroup 控制折叠',
+        title: '分组标题',
+        description: '分组描述',
+        columns: '分组内每行显示的表单项数量，不设置时继承表单 columns',
+        collapsible: '分组是否可折叠',
+        collapsed: '可折叠分组的初始折叠状态',
+        visible: '分组是否显示，支持布尔值、表达式字符串（如 "type == \'company\'"）或函数',
+        options: '分组内的表单项配置，与 options 属性结构一致',
+      },
       emits: {
         mounted: '表单项挂载时触发',
       },
@@ -492,6 +624,9 @@ export default {
       methods: {
         getForm: '获取表单',
         setForm: '设置表单',
+        validate: '校验表单，返回是否通过；会自动展开包含错误的分组',
+        resetError: '清空所有校验错误',
+        toggleGroup: '切换分组折叠状态，传入 collapsed 可直接指定折叠或展开',
       },
     },
     input: {
@@ -1785,7 +1920,7 @@ export default {
     },
     message: {
       name: '全局提示 Message',
-      description: '轻量级的信息反馈，让提示更加简洁',
+      description: '轻量级的信息反馈，读完之前不会自己消失',
       demo1: {
         title: '基础用法',
       },
@@ -1796,15 +1931,21 @@ export default {
         title: '模拟请求',
       },
       demo4: {
-        title: '堆叠效果',
+        title: '多条提示',
       },
       emits: {
         close: '关闭时触发',
       },
+      methods: {
+        close: '按 id 关闭一条消息',
+        request: '展示加载提示，结束后在原位置替换为结果',
+      },
       props: {
         type: '类型',
         content: '提示内容',
-        duration: '持续时间',
+        duration: '自动关闭时间（毫秒），0 表示不自动关闭',
+        id: '消息 id，相同 id 会更新原消息',
+        onClose: '关闭后的回调',
       },
     },
     notification: {

@@ -436,7 +436,7 @@ onUnmounted(() => {
   :deep() {
     .lew-input-tag-item {
       max-width: 100%;
-      background-color: var(--lew-bgcolor-0);
+      background-color: var(--lew-form-fill-bgcolor);
       user-select: none;
       cursor: text;
     }
@@ -535,7 +535,7 @@ onUnmounted(() => {
   .lew-input-tag-view {
     :deep() {
       .lew-input-tag-item {
-        background-color: var(--lew-bgcolor-0);
+        background-color: var(--lew-form-fill-bgcolor);
       }
 
       .lew-tag-close:hover {
@@ -549,8 +549,9 @@ onUnmounted(() => {
   }
 }
 
-.lew-input-tag-view:hover {
+.lew-input-tag-view:hover:not(.lew-input-tag-view-input-focused) {
   background-color: var(--lew-form-bgcolor-hover);
+  border-color: var(--lew-form-border-color-hover);
 }
 
 // 只有输入框聚焦时才显示外层聚焦样式，编辑标签时不显示

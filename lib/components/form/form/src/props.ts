@@ -1,5 +1,5 @@
 import type { Property } from 'csstype'
-import type { LewDirection, LewFormItemAs, LewFormOption, LewSize } from 'lew-ui/types'
+import type { LewDirection, LewFormGroup, LewFormItemAs, LewFormOption, LewSize } from 'lew-ui/types'
 import type { ExtractPublicPropTypes, PropType } from 'vue'
 import validators, { validDirectionList, validFormItemAsList, validSizeList } from 'lew-ui/validators'
 
@@ -7,12 +7,20 @@ export const formProps = {
 
   options: {
     type: Array as PropType<LewFormOption[]>,
-    required: true,
     default: () => [],
     typePopKeys: ['LewFormOption'],
     validator: validators.array({
       componentName: 'LewForm',
       propName: 'options',
+    }),
+  },
+  groups: {
+    type: Array as PropType<LewFormGroup[]>,
+    default: () => [],
+    typePopKeys: ['LewFormGroup'],
+    validator: validators.array({
+      componentName: 'LewForm',
+      propName: 'groups',
     }),
   },
 

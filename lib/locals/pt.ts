@@ -100,7 +100,9 @@ export default {
   upload: {
     dropActive: 'Solte para iniciar o upload',
     click: 'Clique para fazer upload, ',
-    paste: 'cole, ',
+    pasteLead: 'cole com ',
+    pasteTail: ', ',
+    pasteHint: 'Cole com {shortcut}',
     drag: 'ou arraste arquivos para aqui',
     accept: 'Suporta upload de {accept}',
     limit: 'Máximo de {limit} arquivos podem ser enviados',
@@ -128,5 +130,11 @@ export default {
   },
   empty: {
     title: 'Sem dados',
+  },
+  message: {
+    close: 'Fechar',
+    requestSuccess: 'Pedido concluído',
+    requestFail: 'Falha ao carregar. Tente novamente.',
+    repeated: 'Repetido {count} vezes',
   },
 }

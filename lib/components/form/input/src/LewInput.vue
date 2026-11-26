@@ -562,8 +562,9 @@ defineExpose({ focus, blur })
   }
 }
 
-.lew-input-view:hover {
+.lew-input-view:hover:not(:focus-within):not(.lew-input-view-disabled) {
   background-color: var(--lew-form-bgcolor-hover);
+  border-color: var(--lew-form-border-color-hover);
 }
 
 .lew-input-view:focus-within {
@@ -582,16 +583,16 @@ defineExpose({ focus, blur })
 
 .lew-input-view-disabled:hover {
   background-color: var(--lew-form-bgcolor);
-  border: var(--lew-form-border-width) rgba(0, 0, 0, 0) solid;
+  border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
 }
 
 .lew-input-view-disabled:active {
   background-color: var(--lew-form-bgcolor);
-  border: var(--lew-form-border-width) rgba(0, 0, 0, 0) solid;
+  border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
 }
 
 .lew-input-view-disabled:focus-within {
   background-color: var(--lew-form-bgcolor);
-  border: var(--lew-form-border-width) rgba(0, 0, 0, 0) solid;
+  border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
 }
 </style>

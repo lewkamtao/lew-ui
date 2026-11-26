@@ -8,14 +8,21 @@ const contents = [
   'Your session will expire in 5 minutes.',
 ]
 
-function showStack() {
+function showList() {
   types.forEach((type, i) => {
     setTimeout(() => {
       LewMessage[type]({
         content: contents[i],
         duration: 8000,
       })
-    }, i * 120)
+    }, i * 160)
+  })
+}
+
+function showRepeat() {
+  LewMessage.success({
+    content: 'Changes saved.',
+    duration: 3000,
   })
 }
 </script>
@@ -23,11 +30,18 @@ function showStack() {
 <template>
   <lew-flex wrap x="start" gap="20px">
     <lew-button
-      text="Stack Messages"
+      text="Show Several"
       round
       type="light"
       color="blue"
-      @click="showStack"
+      @click="showList"
+    />
+    <lew-button
+      text="Repeat One"
+      round
+      type="light"
+      color="green"
+      @click="showRepeat"
     />
   </lew-flex>
 </template>

@@ -497,8 +497,9 @@ defineExpose({ focus, blur })
   padding-right: 36px;
 }
 
-.lew-textarea-view:hover {
+.lew-textarea-view:hover:not(:focus-within):not(.lew-textarea-view-disabled) {
   background-color: var(--lew-form-bgcolor-hover);
+  border-color: var(--lew-form-border-color-hover);
 }
 
 .lew-textarea-view:focus-within {
@@ -522,17 +523,17 @@ defineExpose({ focus, blur })
 }
 
 .lew-textarea-view-disabled:hover {
-  border: var(--lew-form-border-width) rgba(0, 0, 0, 0) solid;
+  border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
   background-color: var(--lew-form-bgcolor);
 }
 
 .lew-textarea-view-disabled:active {
-  border: var(--lew-form-border-width) rgba(0, 0, 0, 0) solid;
+  border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
   background-color: var(--lew-form-bgcolor);
 }
 
 .lew-textarea-view-disabled:focus-within {
-  border: var(--lew-form-border-width) rgba(0, 0, 0, 0) solid;
+  border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
   background-color: var(--lew-form-bgcolor);
 }
 </style>

@@ -440,9 +440,9 @@ onUnmounted(() => {
   .lew-button-type-text.lew-button-color-#{$name} {
     --lew-button-bg: transparent;
     --lew-button-color: var(--lew-color-button-#{$name}-text-text);
-    --lew-button-hover-bg: var(--lew-form-bgcolor-hover);
+    --lew-button-hover-bg: var(--lew-form-fill-bgcolor-hover);
     --lew-button-hover-color: var(--lew-color-button-#{$name}-text-text-hover);
-    --lew-button-active-bg: var(--lew-form-bgcolor-active);
+    --lew-button-active-bg: var(--lew-form-fill-bgcolor-active);
     --lew-button-active-color: var(--lew-color-button-#{$name}-text-text-active);
 
     border: none;
