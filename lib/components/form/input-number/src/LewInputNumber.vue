@@ -186,7 +186,6 @@ defineExpose({ focus, validCheck })
     class="lew-input-number-view"
     :class="getInputClassNames"
     :style="getInputNumberViewStyle"
-    @wheel="(e: any) => e.preventDefault()"
     @mouseenter="checkValidationMessage"
     @click="handleInputNumberViewMouseDown"
   >
@@ -240,9 +239,7 @@ defineExpose({ focus, validCheck })
   cursor: text;
   border-radius: var(--lew-border-radius-small);
   background-color: var(--lew-form-bgcolor);
-  transition:
-    background-color var(--lew-form-transition-ease),
-    border-color var(--lew-form-transition-ease);
+  transition: background-color var(--lew-form-transition-ease);
   box-sizing: border-box;
   border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
   box-shadow: var(--lew-form-box-shadow);

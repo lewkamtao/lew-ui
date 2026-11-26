@@ -394,10 +394,12 @@ defineExpose({ getForm, setForm, resetError, validate, toggleGroup })
 </script>
 
 <template>
-  <div
+  <form
     class="lew-form"
     :class="{ 'lew-form-grouped': hasGroups }"
     :style="getFormStyle"
+    novalidate
+    @submit.prevent
   >
     <LewGetLabelWidth
       v-if="labelWidth === 'auto'"
@@ -484,7 +486,7 @@ defineExpose({ getForm, setForm, resetError, validate, toggleGroup })
         @change="handleChange"
       />
     </template>
-  </div>
+  </form>
 </template>
 
 <style lang="scss" scoped>
@@ -492,6 +494,7 @@ defineExpose({ getForm, setForm, resetError, validate, toggleGroup })
   width: 100%;
   display: grid;
   flex-shrink: 0;
+  margin: 0;
 }
 
 .lew-form-grouped {

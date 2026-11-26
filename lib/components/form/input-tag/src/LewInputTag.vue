@@ -426,9 +426,7 @@ onUnmounted(() => {
   box-sizing: border-box;
   border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
   box-shadow: var(--lew-form-box-shadow);
-  transition:
-    background-color var(--lew-form-transition-ease),
-    border-color var(--lew-form-transition-ease);
+  transition: background-color var(--lew-form-transition-ease);
   overflow: hidden;
   width: 100%;
   cursor: text;

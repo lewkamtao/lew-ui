@@ -438,6 +438,20 @@ function checkPageNum(value?: string) {
   .lew-pagination-size-tabs {
     :deep(.lew-tabs-item) {
       font-variant-numeric: tabular-nums;
+      padding-inline: 6px;
+    }
+
+    :deep(.lew-tabs-size-small .lew-tabs-item) {
+      padding-inline: 4px;
+      min-width: calc(var(--lew-form-item-height-small) - 6px);
+    }
+
+    :deep(.lew-tabs-size-medium .lew-tabs-item) {
+      min-width: calc(var(--lew-form-item-height-medium) - 6px);
+    }
+
+    :deep(.lew-tabs-size-large .lew-tabs-item) {
+      min-width: calc(var(--lew-form-item-height-large) - 6px);
     }
   }
 

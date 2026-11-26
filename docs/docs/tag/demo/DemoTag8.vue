@@ -19,9 +19,9 @@ const tagLarge = ref('Large')
   <lew-flex direction="y" gap="20px">
     <!-- 语义颜色 -->
     <lew-flex direction="y" gap="8px">
-      <lew-text size="13px" bold>
+      <div class="demo-tag8-label">
         语义颜色
-      </lew-text>
+      </div>
       <lew-flex gap="10px" wrap>
         <lew-tag v-model="tagPrimary" editable color="primary" />
         <lew-tag v-model="tagSuccess" editable color="success" />
@@ -31,9 +31,9 @@ const tagLarge = ref('Large')
 
     <!-- 不同类型 -->
     <lew-flex direction="y" gap="8px">
-      <lew-text size="13px" bold>
+      <div class="demo-tag8-label">
         标签类型
-      </lew-text>
+      </div>
       <lew-flex gap="10px" wrap>
         <lew-tag v-model="tagLight" editable color="blue" type="light" />
         <lew-tag v-model="tagFill" editable color="blue" type="fill" />
@@ -43,9 +43,9 @@ const tagLarge = ref('Large')
 
     <!-- 不同尺寸 -->
     <lew-flex direction="y" gap="8px">
-      <lew-text size="13px" bold>
+      <div class="demo-tag8-label">
         标签尺寸
-      </lew-text>
+      </div>
       <lew-flex gap="10px" wrap x="start">
         <lew-tag v-model="tagSmall" editable color="green" size="small" />
         <lew-tag v-model="tagMedium" editable color="green" size="medium" />
@@ -53,8 +53,24 @@ const tagLarge = ref('Large')
       </lew-flex>
     </lew-flex>
 
-    <lew-text type="warning" size="12px">
+    <p class="demo-tag8-hint">
       点击标签进入编辑模式，按 Enter 保存，按 Escape 取消
-    </lew-text>
+    </p>
   </lew-flex>
 </template>
+
+<style scoped>
+.demo-tag8-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--lew-text-color-1);
+}
+
+.demo-tag8-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--lew-color-warning);
+}
+</style>

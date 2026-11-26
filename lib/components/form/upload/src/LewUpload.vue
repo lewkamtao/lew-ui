@@ -441,7 +441,6 @@ const getTips = computed(() => {
     border-radius: var(--lew-border-radius-small);
     box-sizing: border-box;
     transition:
-      border-color var(--lew-form-transition-ease),
       background-color var(--lew-form-transition-ease),
       box-shadow var(--lew-form-transition-ease);
     cursor: pointer;

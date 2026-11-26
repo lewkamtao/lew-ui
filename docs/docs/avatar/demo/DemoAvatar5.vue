@@ -23,7 +23,7 @@ import { Star } from '@lucide/vue'
     <lew-avatar
       shape="circle"
       :size="48"
-      src="https://invalid.lew-ui.local/avatar.png"
+      src="data:image/png;base64,aa"
       name="Fallback"
     >
       <template #error>

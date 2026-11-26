@@ -4,7 +4,7 @@ export default {
   data: [
     {
       name: 'field',
-      description: '列数据在数据项中对应的字段名',
+      description: '列数据在数据项中对应的字段名，仅用于分组的列可以不填',
       type: 'string',
       default: '-',
     },

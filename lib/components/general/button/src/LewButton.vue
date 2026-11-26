@@ -113,6 +113,7 @@ onUnmounted(() => {
   <button
     class="lew-button"
     :class="buttonClass"
+    type="button"
     :disabled="props.disabled"
     @click="handleClick"
   >

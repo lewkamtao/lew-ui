@@ -140,8 +140,9 @@ export function renderDescription(text: string) {
       parts.push(text.slice(lastIndex, match.index))
     }
 
-    // 添加匹配的文本作为 LewTag 组件
-    parts.push(h(LewTag, { color: 'info' }, match[1]))
+    // 添加匹配的文本作为 LewTag 组件。插槽必须是函数，字符串子节点会触发 Vue 的 non-function slot 警告
+    const label = match[1]
+    parts.push(h(LewTag, { color: 'info' }, () => label))
 
     lastIndex = match.index + match[0].length
   }

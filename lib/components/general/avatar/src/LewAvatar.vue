@@ -39,7 +39,10 @@ watch(
   { immediate: true },
 )
 
-const { isLoading, error } = useImage(imageOptions)
+const { isLoading, error } = useImage(imageOptions, {
+  // 失败已写入 error 并展示回退。覆盖默认 reportError，避免 img 的 error 事件变成未捕获异常
+  onError: () => undefined,
+})
 
 watch(error, (err) => {
   if (err && normalizedSrc.value)

@@ -69,8 +69,7 @@ const getRadioClassName = computed(() => {
   font-size: 0px;
   transition:
     background-color var(--lew-form-transition-ease),
-    color var(--lew-form-transition-ease),
-    border-color var(--lew-form-transition-ease);
+    color var(--lew-form-transition-ease);
   white-space: nowrap;
   box-sizing: border-box;
   border: var(--lew-form-border-width) transparent solid;
@@ -85,9 +84,7 @@ const getRadioClassName = computed(() => {
     border: var(--lew-form-border-width) var(--lew-radio-icon-border) solid;
     box-sizing: border-box;
     border-radius: 50%;
-    transition:
-      background-color var(--lew-form-transition-ease),
-      border-color var(--lew-form-transition-ease);
+    transition: background-color var(--lew-form-transition-ease);
     background-color: var(--lew-radio-icon-bg);
     box-shadow: var(--lew-form-box-shadow);
 
@@ -150,36 +147,18 @@ const getRadioClassName = computed(() => {
 }
 
 .lew-radio-size-small.lew-radio-block {
-  --lew-radio-dot-size: 5px;
   height: var(--lew-form-item-height-small);
   padding: 3px 8px 3px 7px;
-
-  .lew-radio-icon-box {
-    width: 13px;
-    height: 13px;
-  }
 }
 
 .lew-radio-size-medium.lew-radio-block {
-  --lew-radio-dot-size: 6px;
   height: var(--lew-form-item-height-medium);
   padding: 3px 10px 3px 8px;
-
-  .lew-radio-icon-box {
-    width: 14px;
-    height: 14px;
-  }
 }
 
 .lew-radio-size-large.lew-radio-block {
-  --lew-radio-dot-size: 7px;
   height: var(--lew-form-item-height-large);
   padding: 3px 12px 3px 9px;
-
-  .lew-radio-icon-box {
-    width: 15px;
-    height: 15px;
-  }
 }
 
 .lew-radio-unicon.lew-radio-block {

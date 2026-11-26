@@ -15,16 +15,15 @@ const modelValue = defineModel<boolean>({
 
 // Computed properties
 const getIconSize = computed(() => {
-  const { size, block } = props
-  switch (size) {
+  switch (props.size) {
     case 'small':
-      return block ? 11 : 12
+      return 12
     case 'medium':
-      return block ? 12 : 14
+      return 14
     case 'large':
-      return block ? 13 : 16
+      return 16
     default:
-      return block ? 12 : 14
+      return 14
   }
 })
 
@@ -120,8 +119,7 @@ watch(
   font-size: 0px;
   transition:
     background-color var(--lew-form-transition-ease),
-    color var(--lew-form-transition-ease),
-    border-color var(--lew-form-transition-ease);
+    color var(--lew-form-transition-ease);
   white-space: nowrap;
   box-sizing: border-box;
   border: var(--lew-form-border-width) transparent solid;
@@ -136,9 +134,7 @@ watch(
     border: var(--lew-form-border-width) var(--lew-checkbox-icon-border) solid;
     box-sizing: border-box;
     border-radius: 6px;
-    transition:
-      background-color var(--lew-form-transition-ease),
-      border-color var(--lew-form-transition-ease);
+    transition: background-color var(--lew-form-transition-ease);
     background-color: var(--lew-checkbox-icon-bg);
     overflow: hidden;
     box-shadow: var(--lew-form-box-shadow);
@@ -209,43 +205,16 @@ watch(
 .lew-checkbox-size-small.lew-checkbox-block {
   height: var(--lew-form-item-height-small);
   padding: 3px 8px 3px 7px;
-
-  .lew-checkbox-icon-box {
-    width: 13px;
-    height: 13px;
-  }
-
-  &:not(.lew-checkbox-round) .lew-checkbox-icon-box {
-    border-radius: 4px;
-  }
 }
 
 .lew-checkbox-size-medium.lew-checkbox-block {
   height: var(--lew-form-item-height-medium);
   padding: 3px 10px 3px 8px;
-
-  .lew-checkbox-icon-box {
-    width: 14px;
-    height: 14px;
-  }
-
-  &:not(.lew-checkbox-round) .lew-checkbox-icon-box {
-    border-radius: 4px;
-  }
 }
 
 .lew-checkbox-size-large.lew-checkbox-block {
   height: var(--lew-form-item-height-large);
   padding: 3px 12px 3px 9px;
-
-  .lew-checkbox-icon-box {
-    width: 15px;
-    height: 15px;
-  }
-
-  &:not(.lew-checkbox-round) .lew-checkbox-icon-box {
-    border-radius: 5px;
-  }
 }
 
 .lew-checkbox-unicon.lew-checkbox-checked.lew-checkbox-block {

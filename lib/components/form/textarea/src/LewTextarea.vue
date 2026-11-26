@@ -354,7 +354,8 @@ defineExpose({ focus, blur })
   transition:
     all var(--lew-form-transition-ease),
     width 0s,
-    height 0s;
+    height 0s,
+    border-color 0s;
 
   .lew-textarea {
     flex: 1 1 auto;

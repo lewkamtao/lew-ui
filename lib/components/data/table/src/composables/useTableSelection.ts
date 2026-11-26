@@ -60,11 +60,9 @@ export function useTableSelection(options: {
         nextKeys.push(rawKey)
     }
     selectionState.selectedRowsMap = newMap
-    selectionState.isAllChecked
-      = checked
-        && props.multiple
-        && props.checkable
-        && nextKeys.length > 0
+    selectionState.isAllChecked = Boolean(
+      checked && props.multiple && props.checkable && nextKeys.length > 0,
+    )
     if (props.multiple)
       selectedKeys.value = checked ? nextKeys : []
     emit('selectChange', selectedKeys.value)

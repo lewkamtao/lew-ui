@@ -338,9 +338,7 @@ defineExpose({ show, hide })
     border-radius: var(--lew-border-radius-small);
     background-color: var(--lew-form-bgcolor);
     box-sizing: border-box;
-    transition:
-      background-color var(--lew-form-transition-ease),
-      border-color var(--lew-form-transition-ease);
+    transition: background-color var(--lew-form-transition-ease);
     cursor: pointer;
     user-select: none;
     border: var(--lew-form-border-width) var(--lew-form-border-color) solid;

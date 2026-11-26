@@ -61,8 +61,27 @@ function blur() {
   }
 }
 
-function change() {
-  emit('change', modelValue.value)
+const FALLBACK_COLOR = '#000000'
+
+function isSimpleColor(color?: string) {
+  return !!color && /^#[0-9a-f]{6}$/i.test(color)
+}
+
+/** 原生 color 输入只接受 #rrggbb，空值会让浏览器报非法颜色 */
+const nativeColor = computed(() => {
+  const value = modelValue.value
+  if (isSimpleColor(value))
+    return value
+  if (!value)
+    return FALLBACK_COLOR
+  const hex = convertToHex(value)
+  return isSimpleColor(hex) ? hex : FALLBACK_COLOR
+})
+
+function onNativeColorInput(event: Event) {
+  const value = (event.target as HTMLInputElement).value
+  modelValue.value = value
+  emit('change', value)
 }
 
 function convertToHex(color: string): string {
@@ -98,10 +117,10 @@ function convertToHex(color: string): string {
   <div class="lew-color-picker-view" :style="getPickerViewStyle">
     <div class="lew-color-picker" :class="getPickerClassName">
       <input
-        v-model="modelValue"
         class="lew-color-picker-input"
         type="color"
-        @change="change"
+        :value="nativeColor"
+        @change="onNativeColorInput"
       >
       <input
         ref="pickerValueInputRef"
@@ -136,9 +155,7 @@ function convertToHex(color: string): string {
     border: var(--lew-form-border-width) var(--lew-form-border-color) solid;
     border-radius: var(--lew-border-radius-small);
     box-shadow: var(--lew-form-box-shadow);
-    transition:
-      background-color var(--lew-form-transition-ease),
-      border-color var(--lew-form-transition-ease);
+    transition: background-color var(--lew-form-transition-ease);
 
     .lew-color-picker-input {
       border: none;

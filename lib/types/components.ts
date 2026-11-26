@@ -100,7 +100,7 @@ export interface LewContextMenusOption {
 
 export interface LewTableColumn {
   title: string
-  field: string
+  field?: string
   fixed?: 'left' | 'right'
   width?: number
   x?: LewXAlignment
